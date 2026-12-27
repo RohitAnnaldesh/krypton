@@ -1,12 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { BookingProvider } from "@/components/context/BookingContext";
+import { ToastProvider } from "@/components/context/ToastContext";
+import { DeferredOverlays } from "@/components/layout/DeferredOverlays";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import {
+  DEFAULT_DESCRIPTION,
+  DEFAULT_KEYWORDS,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-space-grotesk",
+  weight: ["600", "700", "800"],
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -19,22 +28,56 @@ const inter = Inter({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: ["400"],
   variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "KRYPTON — Digital Technology & Web Development Studio",
-    template: "%s | KRYPTON",
+    default: `${SITE_NAME} — Enabling Businesses with Tech`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description:
-    "KRYPTON is a digital technology studio building high-performance websites, web applications, intelligent automation, and digital growth systems.",
+  description: DEFAULT_DESCRIPTION,
+  keywords: DEFAULT_KEYWORDS,
+  openGraph: {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: "en_US",
+    url: SITE_URL,
+    title: `${SITE_NAME} — Enabling Businesses with Tech`,
+    description: DEFAULT_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — World-class Tech Partner Engineering Your Digital Success`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE_NAME} — Enabling Businesses with Tech`,
+    description: DEFAULT_DESCRIPTION,
+    creator: "@kryptonstudio",
+    images: ["/opengraph-image"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F8F8F5",
+  themeColor: "#f5f5f5",
   width: "device-width",
   initialScale: 1,
 };
@@ -47,10 +90,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable}`}
+      className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-canvas text-ink-primary font-sans antialiased">
-        <MotionProvider>{children}</MotionProvider>
+      <body className="bg-[#f5f5f5] font-sans text-[#111827] antialiased">
+        <MotionProvider>
+          <ToastProvider>
+            <BookingProvider>
+              {children}
+              <DeferredOverlays />
+            </BookingProvider>
+          </ToastProvider>
+        </MotionProvider>
       </body>
     </html>
   );
