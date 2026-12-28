@@ -3,7 +3,7 @@
 import * as React from "react";
 import { m, useReducedMotion } from "motion/react";
 import { useBooking } from "@/components/context/BookingContext";
-import { Reveal } from "@/components/motion/Reveal";
+import { Reveal, StaggerGroup, StaggerItem } from "@/components/motion/Reveal";
 import { BenefitIcon } from "@/components/visuals/BenefitIcons";
 import { BENEFITS_DATA } from "@/data/krypton";
 
@@ -13,43 +13,101 @@ export function BenefitsSection() {
   const [hovered, setHovered] = React.useState(false);
 
   return (
-    <section id="benefits" className="bg-[#f0f0f0] px-5 cv-auto">
+    <section id="benefits" className="bg-[#f4f9ff] px-5 cv-auto">
       <div className="mx-auto max-w-[1100px] dashed-x-custom">
         {/* Heading + Subcopy */}
-        <div className="px-5 pt-14 pb-10 text-center">
+        <div className="px-5 pt-16 pb-10 text-center">
           <Reveal>
-            <h2 className="font-display text-[32px] font-semibold leading-[1.2] tracking-[-0.9px] text-black md:text-[36px]">
-              Why Choose KRYPTON?
+            <div className="mb-4 flex justify-center">
+              <span className="inline-flex items-center rounded-full border border-[#cfe3ff] bg-[#eaf3ff] px-3.5 py-1 text-xs font-semibold tracking-wide text-[#1665f5] uppercase">
+                WHY KRYPTON
+              </span>
+            </div>
+            <h2 className="mx-auto max-w-[680px] font-display text-[32px] font-semibold leading-[1.18] tracking-[-0.9px] text-[#071630] md:text-[38px]">
+              Built for Speed, Craft &amp; Measurable Growth
             </h2>
-            <p className="mx-auto mt-3 max-w-[540px] text-sm leading-relaxed text-[#323745] md:text-base">
-              Discover the advantages of partnering with a tech team that&apos;s
-              built for results and client success:
+            <p className="mx-auto mt-3 max-w-[540px] text-sm leading-relaxed text-[#42597a] md:text-base">
+              Discover the advantages of partnering with an engineering studio
+              obsessed with product quality and business outcomes.
             </p>
           </Reveal>
         </div>
 
-        {/* 6-Item Benefits Grid inside Dashed Horizontal Dividers */}
-        <div className="dashed-y-custom px-6 py-14">
-          <Reveal>
-            <div className="grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-3">
-              {BENEFITS_DATA.map((benefit, index) => (
-                <div
-                  key={benefit.id}
-                  className="group flex flex-col items-center text-center"
-                >
-                  <div className="transition-transform duration-300 ease-out group-hover:-translate-y-1">
-                    <BenefitIcon index={index} />
+        {/* Editorial 6-Card Bento Grid inside Dashed Horizontal Dividers */}
+        <div className="dashed-y-custom px-5 py-12">
+          <StaggerGroup className="grid grid-cols-1 gap-5 py-0 md:grid-cols-3">
+            {BENEFITS_DATA.map((benefit, index) => {
+              const badgeNumber = String(index + 1).padStart(2, "0");
+              const isFeatured = index === 0;
+
+              if (isFeatured) {
+                return (
+                  <StaggerItem key={benefit.id} className="h-full">
+                    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#1e4280] p-6 text-white shadow-[0_24px_54px_-16px_rgba(7,22,48,0.42)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#38bdf8]/60 navy-gradient-surface">
+                      {/* Ambient corner cyan glow */}
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full bg-[#14c8ff]/15 blur-2xl transition-opacity duration-300 group-hover:opacity-100"
+                      />
+
+                      <div className="relative z-10 flex items-start justify-between gap-4">
+                        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#eaf3ff] p-1.5 shadow-[0_8px_22px_-6px_rgba(20,200,255,0.4)] transition-transform duration-300 group-hover:scale-105">
+                          <BenefitIcon index={index} className="h-11 w-11" />
+                        </div>
+
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#14c8ff]/40 bg-[#14c8ff]/15 px-3 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#7dd3fc]">
+                          <span className="h-1.5 w-1.5 rounded-full bg-[#14c8ff]" />
+                          {badgeNumber}
+                        </span>
+                      </div>
+
+                      <div className="relative z-10 mt-7">
+                        <div
+                          aria-hidden="true"
+                          className="mb-4 h-[2px] w-12 rounded-full bg-gradient-to-r from-[#14c8ff] to-[#1665f5] transition-all duration-300 group-hover:w-20"
+                        />
+                        <h3 className="font-display text-[19px] font-semibold tracking-tight text-white">
+                          {benefit.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#c7dcf7]">
+                          {benefit.description}
+                        </p>
+                      </div>
+                    </div>
+                  </StaggerItem>
+                );
+              }
+
+              return (
+                <StaggerItem key={benefit.id} className="h-full">
+                  <div className="group flex h-full flex-col justify-between rounded-[28px] border border-[#d6e6fa] bg-white p-6 card-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-[#93c5fd]">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#dceafe] bg-[#eaf3ff] p-1.5 transition-transform duration-300 group-hover:scale-105">
+                        <BenefitIcon index={index} className="h-11 w-11" />
+                      </div>
+
+                      <span className="inline-flex items-center rounded-full border border-[#d6e6fa] bg-[#eaf3ff] px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[#1665f5]">
+                        {badgeNumber}
+                      </span>
+                    </div>
+
+                    <div className="mt-7">
+                      <div
+                        aria-hidden="true"
+                        className="mb-4 h-[2px] w-10 rounded-full bg-[#dceafe] transition-all duration-300 group-hover:w-16 group-hover:bg-gradient-to-r group-hover:from-[#1665f5] group-hover:to-[#14c8ff]"
+                      />
+                      <h3 className="font-display text-[19px] font-semibold tracking-tight text-[#071630]">
+                        {benefit.title}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-[#42597a]">
+                        {benefit.description}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="mt-4 font-display text-[18px] font-semibold tracking-tight text-black md:text-[19px]">
-                    {benefit.title}
-                  </h3>
-                  <p className="mt-2 max-w-[280px] text-sm leading-relaxed text-[#4b5563]">
-                    {benefit.description}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Reveal>
+                </StaggerItem>
+              );
+            })}
+          </StaggerGroup>
         </div>
 
         {/* Dual-Text Vertical Slot-Flip + Diagonal Light-Sheen CTA */}
@@ -61,7 +119,7 @@ export function BenefitsSection() {
             onMouseLeave={() => setHovered(false)}
             onFocus={() => setHovered(true)}
             onBlur={() => setHovered(false)}
-            className="group relative inline-flex h-[54px] min-w-[208px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-[#151619] px-8 text-[15px] font-medium text-white button-shadow transition-colors duration-200 hover:bg-[#1e2024]"
+            className="group relative inline-flex h-[54px] min-w-[208px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-[#071630] px-8 text-[15px] font-medium text-white button-shadow transition-colors duration-200 hover:bg-[#0f2b5c]"
           >
             {/* Diagonal white blur light-sheen sweep (-35deg) */}
             {!prefersReduced && (
@@ -82,7 +140,7 @@ export function BenefitsSection() {
               />
             )}
 
-            {/* Vertical slot-flip rolling "Reserve Your Slot" -> "Let's Go" */}
+            {/* Vertical slot-flip rolling "Reserve Your Slot" -> "Let's Build" */}
             <span className="relative z-10 flex h-7 flex-col overflow-hidden leading-7">
               <span className="flex h-7 shrink-0 items-center justify-center transition-transform duration-500 ease-in-out group-hover:-translate-y-full">
                 Reserve Your Slot
@@ -91,7 +149,7 @@ export function BenefitsSection() {
                 aria-hidden="true"
                 className="flex h-7 shrink-0 items-center justify-center transition-transform duration-500 ease-in-out group-hover:-translate-y-full"
               >
-                Let&apos;s Go
+                Let&apos;s Build
               </span>
             </span>
           </button>

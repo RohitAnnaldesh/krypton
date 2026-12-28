@@ -125,10 +125,10 @@ export function ContactForm() {
     : KRYPTON_CONTACT.getWhatsAppUrl();
 
   const inputBase =
-    "w-full rounded-full bg-[#f0f0f0]/75 border border-black/10 px-6 py-4 text-[15px] text-[#111827] placeholder:text-[#6b7280] transition-all focus:bg-white focus:border-[#0067F4] focus:outline-none";
+    "w-full rounded-full bg-[#f4f9ff] border border-[#cfe3ff] px-6 py-4 text-[15px] text-[#071630] placeholder:text-[#647b9c] transition-all focus:bg-white focus:border-[#1665f5] focus:outline-none";
 
   return (
-    <div className="w-full">
+    <div className="w-full rounded-[32px] border border-[#d6e6fa] bg-white p-6 card-shadow sm:p-8">
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         {/* Honeypot field */}
         <input
@@ -227,18 +227,18 @@ export function ContactForm() {
             value={form.budget}
             onChange={handleChange}
             className={`${inputBase} appearance-none pr-12 cursor-pointer ${
-              form.budget ? "text-[#111827]" : "text-[#6b7280]"
+              form.budget ? "text-[#071630]" : "text-[#647b9c]"
             }`}
           >
             <option value="">Select a budget</option>
             {BUDGET_OPTIONS.map((option) => (
-              <option key={option} value={option} className="text-[#111827]">
+              <option key={option} value={option} className="text-[#071630]">
                 {option}
               </option>
             ))}
           </select>
           <ChevronDown
-            className="pointer-events-none absolute right-5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
+            className="pointer-events-none absolute right-5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#647b9c]"
             aria-hidden="true"
           />
         </div>
@@ -257,7 +257,7 @@ export function ContactForm() {
             value={form.message}
             onChange={handleChange}
             aria-invalid={Boolean(errors.message)}
-            className={`w-full resize-y rounded-[28px] border border-black/10 bg-[#f0f0f0]/75 px-6 py-4 text-[15px] text-[#111827] placeholder:text-[#6b7280] transition-all focus:border-[#0067F4] focus:bg-white focus:outline-none ${
+            className={`w-full resize-y rounded-[28px] border border-[#cfe3ff] bg-[#f4f9ff] px-6 py-4 text-[15px] text-[#071630] placeholder:text-[#647b9c] transition-all focus:border-[#1665f5] focus:bg-white focus:outline-none ${
               errors.message ? "border-red-400 bg-red-50/40" : ""
             }`}
           />
@@ -272,7 +272,7 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-black px-6 py-4 text-[15px] font-medium text-white button-shadow transition-all hover:bg-[#1f2024] disabled:cursor-not-allowed disabled:opacity-65"
+          className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#071630] px-6 py-4 text-[15px] font-medium text-white button-shadow transition-all hover:bg-[#0f2b5c] disabled:cursor-not-allowed disabled:opacity-65"
         >
           {submitting ? (
             <>
@@ -282,7 +282,7 @@ export function ContactForm() {
           ) : (
             <>
               <span>Send Message</span>
-              <Send className="h-4 w-4" aria-hidden="true" />
+              <Send className="h-4 w-4 text-[#38bdf8]" aria-hidden="true" />
             </>
           )}
         </button>
@@ -292,18 +292,18 @@ export function ContactForm() {
       {submittedPayload && (
         <div
           role="status"
-          className="mt-5 rounded-[24px] border border-emerald-200 bg-emerald-50/90 p-5 text-[#111827] animate-fade-in-up"
+          className="mt-5 rounded-[24px] border border-[#bae6fd] bg-[#f4f9ff] p-5 text-[#071630] animate-fade-in-up"
         >
           <div className="flex items-start gap-3">
             <CheckCircle2
-              className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600"
+              className="mt-0.5 h-5 w-5 shrink-0 text-[#1665f5]"
               aria-hidden="true"
             />
             <div className="min-w-0 flex-1">
-              <p className="font-display text-[15px] font-semibold text-[#111827]">
+              <p className="font-display text-[15px] font-semibold text-[#071630]">
                 Thanks, {submittedPayload.name}! Your brief is in.
               </p>
-              <p className="mt-1 text-[13.5px] leading-relaxed text-[#323745]">
+              <p className="mt-1 text-[13.5px] leading-relaxed text-[#42597a]">
                 Want an even faster response? Send your pre-filled brief directly to our team on WhatsApp.
               </p>
               <div className="mt-3.5 flex flex-wrap items-center gap-2.5">
@@ -311,14 +311,14 @@ export function ContactForm() {
                   href={whatsappFollowupUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#1ebe5d]"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#cfe3ff] bg-white px-4 py-2 text-xs font-semibold text-[#071630] transition-colors hover:border-[#9ec5fe] hover:bg-[#e6f1ff]"
                 >
-                  <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+                  <MessageCircle className="h-3.5 w-3.5 text-[#16a34a]" aria-hidden="true" />
                   <span>Send Brief on WhatsApp</span>
                 </a>
                 <a
                   href={KRYPTON_CONTACT.phoneHref}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-semibold text-[#111827] ring-1 ring-black/10 transition-colors hover:text-[#0067F4]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#cfe3ff] bg-white px-4 py-2 text-xs font-semibold text-[#071630] transition-colors hover:border-[#1665f5] hover:text-[#1665f5]"
                 >
                   <span>Call {KRYPTON_CONTACT.phoneDisplay}</span>
                 </a>
@@ -328,27 +328,27 @@ export function ContactForm() {
         </div>
       )}
 
-      {/* Office Address & Hours with Soft Blue Icon Badges */}
-      <div className="mt-10 space-y-5">
+      {/* Office Address & Hours with Ice-Blue Icon Wells */}
+      <div className="mt-8 space-y-4 border-t border-[#eaf3ff] pt-6">
         <div className="flex items-center gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8f1ff] text-[#0067F4]">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eaf3ff] text-[#1665f5] ring-1 ring-[#cfe3ff]/70">
             <MapPin className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <p className="text-xs font-medium text-[#6b7280]">Address</p>
-            <p className="mt-0.5 text-[15px] font-semibold text-[#111827]">
+            <p className="text-xs font-medium text-[#647b9c]">Address</p>
+            <p className="mt-0.5 text-[15px] font-semibold text-[#071630]">
               {KRYPTON_CONTACT.address}
             </p>
           </div>
         </div>
 
         <div className="flex items-center gap-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#e8f1ff] text-[#0067F4]">
+          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#eaf3ff] text-[#1665f5] ring-1 ring-[#cfe3ff]/70">
             <Clock className="h-5 w-5" aria-hidden="true" />
           </span>
           <div>
-            <p className="text-xs font-medium text-[#6b7280]">Office Hours</p>
-            <p className="mt-0.5 text-[15px] font-semibold text-[#111827]">
+            <p className="text-xs font-medium text-[#647b9c]">Office Hours</p>
+            <p className="mt-0.5 text-[15px] font-semibold text-[#071630]">
               {KRYPTON_CONTACT.officeHours}
             </p>
           </div>

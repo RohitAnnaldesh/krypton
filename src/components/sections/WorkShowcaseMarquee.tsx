@@ -12,20 +12,20 @@ import {
 } from "@/data/krypton";
 
 const BRAND_ACCENTS: Record<BrandMarkType, string> = {
-  shield: "#0067F4",
-  crest: "#059669",
-  spark: "#7C3AED",
-  pulse: "#2563EB",
-  arch: "#B45309",
-  prism: "#0F172A",
-  orbit: "#4F46E5",
-  hex: "#0284C7",
-  wave: "#C2410C",
-  diamond: "#9333EA",
-  cube: "#0D9488",
-  grid: "#334155",
-  rings: "#1D4ED8",
-  leaf: "#15803D",
+  shield: "#1665F5",
+  crest: "#0EA5E9",
+  spark: "#1D4ED8",
+  pulse: "#0284C7",
+  arch: "#0B2A6B",
+  prism: "#14C8FF",
+  orbit: "#2563EB",
+  hex: "#0369A1",
+  wave: "#1665F5",
+  diamond: "#0EA5E9",
+  cube: "#1E40AF",
+  grid: "#071630",
+  rings: "#1665F5",
+  leaf: "#0284C7",
 };
 
 function BrandGeometricMark({
@@ -113,8 +113,22 @@ function BrandGeometricMark({
             strokeWidth="1.8"
             fill="none"
           />
-          <line x1="12" y1="3" x2="12" y2="19" stroke={accent} strokeWidth="1.6" />
-          <line x1="4" y1="12" x2="20" y2="12" stroke={accent} strokeWidth="1.6" />
+          <line
+            x1="12"
+            y1="3"
+            x2="12"
+            y2="19"
+            stroke={accent}
+            strokeWidth="1.6"
+          />
+          <line
+            x1="4"
+            y1="12"
+            x2="20"
+            y2="12"
+            stroke={accent}
+            strokeWidth="1.6"
+          />
         </svg>
       );
     case "prism":
@@ -128,18 +142,20 @@ function BrandGeometricMark({
             strokeWidth="1.8"
             strokeLinejoin="round"
           />
-          <line x1="12" y1="3" x2="12" y2="19" stroke={accent} strokeWidth="1.6" />
+          <line
+            x1="12"
+            y1="3"
+            x2="12"
+            y2="19"
+            stroke={accent}
+            strokeWidth="1.6"
+          />
         </svg>
       );
     case "orbit":
       return (
         <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0" aria-hidden="true">
-          <circle
-            cx="12"
-            cy="12"
-            r="4"
-            fill={accent}
-          />
+          <circle cx="12" cy="12" r="4" fill={accent} />
           <ellipse
             cx="12"
             cy="12"
@@ -242,7 +258,14 @@ function BrandGeometricMark({
             fill={accent}
             fillOpacity="0.45"
           />
-          <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" fill={accent} />
+          <rect
+            x="13.5"
+            y="13.5"
+            width="6.5"
+            height="6.5"
+            rx="1.5"
+            fill={accent}
+          />
         </svg>
       );
     case "rings":
@@ -292,42 +315,54 @@ function BrandGeometricMark({
 function BrandLogoTile({ logo }: { logo: BrandLogo }) {
   const accent = BRAND_ACCENTS[logo.markType];
   return (
-    <div className="flex shrink-0 cursor-default items-center gap-2.5 px-2 py-2 opacity-80 grayscale transition-all duration-300 ease-out hover:-translate-y-1.5 hover:opacity-100 hover:grayscale-0">
-      <BrandGeometricMark type={logo.markType} accent={accent} />
-      <span className="font-display text-[17px] font-semibold tracking-[-0.025em] text-[#374151] whitespace-nowrap">
+    <div className="group/tile flex shrink-0 cursor-default items-center gap-2.5 px-2 py-2 transition-transform duration-300 ease-out hover:-translate-y-1">
+      <span className="opacity-65 saturate-0 contrast-90 transition-all duration-300 ease-out group-hover/tile:opacity-100 group-hover/tile:saturate-100 group-hover/tile:contrast-100">
+        <BrandGeometricMark type={logo.markType} accent={accent} />
+      </span>
+      <span className="font-display whitespace-nowrap text-[17px] font-semibold tracking-[-0.025em] text-[#556d90] transition-colors duration-300 group-hover/tile:text-[#071630]">
         {logo.name}
       </span>
     </div>
   );
 }
 
-const HOMEPAGE_SHOWCASE_ITEMS = SHOWCASE_ITEMS.slice(0, 10);
+const HOMEPAGE_SHOWCASE_ITEMS = SHOWCASE_ITEMS.slice(0, 6);
 
 export function WorkShowcaseMarquee() {
   return (
-    <div className="bg-[#f5f5f5]">
+    <div className="bg-white">
       {/* Section 2: Full-bleed Selected Work Showcase Marquee */}
-      <section aria-label="Selected work" className="relative py-4 md:py-6">
+      <section aria-label="Selected work" className="relative py-4 md:py-7">
+        {/* Soft gallery white edge fades on desktop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 hidden w-20 bg-gradient-to-r from-white via-white/80 to-transparent md:block lg:w-32"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-20 bg-gradient-to-l from-white via-white/80 to-transparent md:block lg:w-32"
+        />
+
         <div
           className="group relative flex gap-[var(--gap)] overflow-hidden py-3"
           style={
             {
-              "--duration": "64s",
+              "--duration": "42s",
               "--gap": "1.5rem",
             } as React.CSSProperties
           }
         >
           {/* Track 1 */}
-          <div className="flex shrink-0 items-center gap-[var(--gap)] animate-marquee group-hover:[animation-play-state:paused]">
+          <div className="animate-marquee flex shrink-0 items-center gap-[var(--gap)] group-hover:[animation-play-state:paused]">
             {HOMEPAGE_SHOWCASE_ITEMS.map((item) => (
               <Link
                 key={`t1-${item.id}`}
                 href="/playground"
                 prefetch={false}
                 aria-label={`View ${item.title} in KRYPTON playground`}
-                className="block aspect-[16/10] w-[300px] shrink-0 rounded-[24px] bg-white p-1.5 card-shadow transition-transform duration-300 hover:-translate-y-1 md:w-[460px] md:rounded-[38px] lg:w-[520px]"
+                className="block aspect-[16/10] w-[300px] shrink-0 rounded-[24px] border border-[#dceafe] bg-white p-1.5 card-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-[#9ec5fe] md:w-[460px] md:rounded-[34px] lg:w-[520px]"
               >
-                <div className="h-full w-full overflow-hidden rounded-[20px] md:rounded-[32px]">
+                <div className="h-full w-full overflow-hidden rounded-[19px] bg-[#f4f9ff] md:rounded-[28px]">
                   <ShowcaseScreen
                     screenId={item.id}
                     compact
@@ -341,7 +376,7 @@ export function WorkShowcaseMarquee() {
           {/* Track 2 (seamless loop clone) */}
           <div
             aria-hidden="true"
-            className="flex shrink-0 items-center gap-[var(--gap)] animate-marquee group-hover:[animation-play-state:paused]"
+            className="animate-marquee flex shrink-0 items-center gap-[var(--gap)] group-hover:[animation-play-state:paused]"
           >
             {HOMEPAGE_SHOWCASE_ITEMS.map((item) => (
               <Link
@@ -349,9 +384,9 @@ export function WorkShowcaseMarquee() {
                 href="/playground"
                 prefetch={false}
                 tabIndex={-1}
-                className="block aspect-[16/10] w-[300px] shrink-0 rounded-[24px] bg-white p-1.5 card-shadow transition-transform duration-300 hover:-translate-y-1 md:w-[460px] md:rounded-[38px] lg:w-[520px]"
+                className="block aspect-[16/10] w-[300px] shrink-0 rounded-[24px] border border-[#dceafe] bg-white p-1.5 card-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-[#9ec5fe] md:w-[460px] md:rounded-[34px] lg:w-[520px]"
               >
-                <div className="h-full w-full overflow-hidden rounded-[20px] md:rounded-[32px]">
+                <div className="h-full w-full overflow-hidden rounded-[19px] bg-[#f4f9ff] md:rounded-[28px]">
                   <ShowcaseScreen
                     screenId={item.id}
                     compact
@@ -363,35 +398,45 @@ export function WorkShowcaseMarquee() {
           </div>
         </div>
 
-        {/* Centered Floating MagicUI Rainbow-Glow "See more" Dark Pill */}
+        {/* Centered Floating Deep-Navy Pill with Luminous Cyan→Royal-Blue Aura */}
         <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 flex justify-center md:bottom-7">
           <Link
             href="/playground"
-            className="rainbow-btn animate-rainbow pointer-events-auto group inline-flex h-12 items-center gap-2 rounded-full px-6 text-sm font-medium text-white shadow-xl transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
+            className="rainbow-btn animate-rainbow pointer-events-auto group inline-flex h-12 items-center gap-2 rounded-full bg-[#071630] px-6 text-sm font-medium text-white shadow-[0_18px_38px_-12px_rgba(7,22,48,0.45)] transition-transform duration-200 hover:scale-[1.03] active:scale-[0.98]"
           >
             <Sparkles
-              className="relative z-10 h-4 w-4 text-white transition-transform duration-300 group-hover:rotate-12"
+              className="relative z-10 h-4 w-4 text-[#7dd3fc] transition-transform duration-300 group-hover:rotate-12"
               aria-hidden="true"
             />
-            <span className="relative z-10">See more</span>
+            <span className="relative z-10">Explore 3D Playground</span>
           </Link>
         </div>
       </section>
 
-      {/* Section 3: 14-Logo Client Brand Marquee Strip */}
+      {/* Section 3: 14-Logo Client Brand Marquee Strip on Clean White / Ice-Blue Band */}
       <section
         id="brand-carousel"
         aria-label="Client brands"
-        className="relative overflow-hidden bg-[#f5f5f5] py-7 md:py-9"
+        className="relative overflow-hidden border-t border-[#e6f0fc] bg-white py-8 md:py-10"
       >
-        {/* Left & Right #f5f5f5 Edge Fade Masks */}
+        {/* Subtle centered ice-blue architectural tint that fades cleanly to white at the edges */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-[#f5f5f5] via-[#f5f5f5]/80 to-transparent md:w-36"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 75% 100% at 50% 50%, rgba(234, 243, 255, 0.85), rgba(244, 249, 255, 0.4) 60%, transparent 88%)",
+          }}
+        />
+
+        {/* Left & Right Soft White Edge Fade Masks */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white via-white/85 to-transparent md:w-36"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-[#f5f5f5] via-[#f5f5f5]/80 to-transparent md:w-36"
+          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white via-white/85 to-transparent md:w-36"
         />
 
         <div
@@ -404,7 +449,7 @@ export function WorkShowcaseMarquee() {
           }
         >
           {/* Logo Track 1 */}
-          <div className="flex shrink-0 items-center gap-[var(--gap)] animate-marquee">
+          <div className="animate-marquee flex shrink-0 items-center gap-[var(--gap)]">
             {BRAND_LOGOS.map((logo) => (
               <BrandLogoTile key={`b1-${logo.id}`} logo={logo} />
             ))}
@@ -413,7 +458,7 @@ export function WorkShowcaseMarquee() {
           {/* Logo Track 2 */}
           <div
             aria-hidden="true"
-            className="flex shrink-0 items-center gap-[var(--gap)] animate-marquee"
+            className="animate-marquee flex shrink-0 items-center gap-[var(--gap)]"
           >
             {BRAND_LOGOS.map((logo) => (
               <BrandLogoTile key={`b2-${logo.id}`} logo={logo} />

@@ -322,11 +322,11 @@ export function PlaygroundCanvas() {
 
   return (
     <>
-      <div className="fixed inset-0 overflow-hidden bg-[#f5f5f5] select-none">
-      {/* Subtle 32px Architectural Dot Grid */}
+      <div className="fixed inset-0 overflow-hidden bg-[#f4f9ff] select-none">
+      {/* Subtle 32px Light-Blue Architectural Dot Grid */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 dot-grid-bg opacity-45"
+        className="pointer-events-none absolute inset-0 dot-grid-bg opacity-65"
       />
 
       {/* Interactive Infinite 3D Spherical Surface */}
@@ -357,23 +357,23 @@ export function PlaygroundCanvas() {
               willChange: "transform",
               transformOrigin: "center center",
             }}
-            className="group absolute left-0 top-0 rounded-[28px] bg-white p-2 text-left shadow-[0_12px_36px_-14px_rgba(15,25,62,0.16),0_1px_3px_rgba(0,0,0,0.05)] ring-1 ring-black/[0.04] transition-shadow duration-200 hover:shadow-[0_24px_54px_-16px_rgba(0,103,244,0.22)] focus-visible:outline-2 focus-visible:outline-[#0067F4]"
+            className="group absolute left-0 top-0 rounded-[28px] bg-white p-2 text-left shadow-[0_14px_38px_-14px_rgba(7,22,48,0.16),0_1px_3px_rgba(7,22,48,0.05)] ring-1 ring-[#d6e6fa] transition-shadow duration-200 hover:shadow-[0_24px_54px_-16px_rgba(22,101,245,0.24)] focus-visible:outline-2 focus-visible:outline-[#1665f5]"
           >
-            <div className="relative h-full w-full overflow-hidden rounded-[21px] bg-[#f6f7f9]">
+            <div className="relative h-full w-full overflow-hidden rounded-[21px] bg-[#f4f9ff]">
               <ShowcaseScreen screenId={tile.item.id} compact={config.tileW < 340} />
 
               {/* Crisp Hover Overlay Chip */}
-              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl bg-white/92 px-3.5 py-2.5 opacity-0 shadow-md backdrop-blur-md transition-all duration-200 translate-y-1.5 group-hover:translate-y-0 group-hover:opacity-100">
+              <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-[#cfe3ff]/80 bg-white/95 px-3.5 py-2.5 opacity-0 shadow-md backdrop-blur-md transition-all duration-200 translate-y-1.5 group-hover:translate-y-0 group-hover:opacity-100">
                 <div className="min-w-0">
-                  <p className="truncate font-display text-sm font-semibold text-[#111827]">
+                  <p className="truncate font-display text-sm font-semibold text-[#071630]">
                     {tile.item.title}
                   </p>
-                  <p className="truncate text-[11px] font-medium text-[#50576b]">
+                  <p className="truncate text-[11px] font-medium text-[#42597a]">
                     {tile.item.category} · {tile.item.metrics}
                   </p>
                 </div>
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#151619] text-white">
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#071630] text-white">
+                  <ArrowUpRight className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
                 </span>
               </div>
             </div>
@@ -383,16 +383,16 @@ export function PlaygroundCanvas() {
 
       {/* Floating Top Pill: ← Back | KRYPTON */}
       <header className="pointer-events-none fixed inset-x-0 top-5 z-30 flex justify-center px-4">
-        <div className="pointer-events-auto inline-flex items-center gap-3.5 rounded-full border border-black/[0.06] bg-white/95 px-4 py-2.5 shadow-[0_8px_30px_-6px_rgba(0,0,0,0.14)] backdrop-blur-md">
+        <div className="pointer-events-auto inline-flex items-center gap-3.5 rounded-full border border-[#cfe3ff] bg-white/92 px-4 py-2.5 shadow-[0_8px_30px_-6px_rgba(7,22,48,0.14)] backdrop-blur-md">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm font-medium text-[#111827] transition-colors hover:bg-black/5 hover:text-[#0067F4]"
+            className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm font-medium text-[#071630] transition-colors hover:bg-[#eaf3ff] hover:text-[#1665f5]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>Back</span>
           </Link>
 
-          <span className="h-5 w-px bg-black/10" aria-hidden="true" />
+          <span className="h-5 w-px bg-[#cfe3ff]" aria-hidden="true" />
 
           <Link
             href="/"
@@ -406,8 +406,8 @@ export function PlaygroundCanvas() {
 
       {/* Floating Bottom Instruction Pill */}
       <div className="pointer-events-none fixed inset-x-0 bottom-6 z-30 flex justify-center px-4">
-        <div className="inline-flex items-center gap-2 rounded-full bg-[#151619]/92 px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_12px_32px_-8px_rgba(0,0,0,0.45)] backdrop-blur-md">
-          <Move className="h-4 w-4 text-white/80" aria-hidden="true" />
+        <div className="inline-flex items-center gap-2 rounded-full border border-[#1665f5]/25 bg-[#071630]/95 px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_12px_32px_-8px_rgba(7,22,48,0.45)] backdrop-blur-md">
+          <Move className="h-4 w-4 text-[#38bdf8]" aria-hidden="true" />
           <span>Scroll/drag to move</span>
         </div>
       </div>
@@ -422,7 +422,7 @@ export function PlaygroundCanvas() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setSelectedItem(null)}
-            className="fixed inset-0 z-[65] flex items-center justify-center bg-black/50 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-[65] flex items-center justify-center bg-[#071630]/55 p-4 backdrop-blur-sm"
             role="dialog"
             aria-modal="true"
             aria-labelledby="playground-modal-title"
@@ -433,48 +433,48 @@ export function PlaygroundCanvas() {
               exit={{ opacity: 0, scale: 0.95, y: 12 }}
               transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-[32px] border border-black/[0.06] bg-white p-4 sm:p-6 shadow-2xl"
+              className="relative max-h-[90dvh] w-full max-w-2xl overflow-y-auto rounded-[32px] border border-[#cfe3ff] bg-white p-4 shadow-[0_28px_70px_-15px_rgba(7,22,48,0.38)] sm:p-6"
             >
               {/* Close button */}
               <button
                 type="button"
                 onClick={() => setSelectedItem(null)}
                 aria-label="Close project preview"
-                className="absolute right-5 top-5 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/90 text-[#111827] shadow-sm ring-1 ring-black/10 transition-colors hover:bg-[#151619] hover:text-white"
+                className="absolute right-5 top-5 z-20 flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-white/95 text-[#071630] shadow-sm ring-1 ring-[#cfe3ff] transition-colors hover:bg-[#071630] hover:text-white"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
 
               {/* Preview Stage */}
-              <div className="aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[#f6f7f9] ring-1 ring-black/[0.05]">
+              <div className="aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[#f4f9ff] ring-1 ring-[#d6e6fa]">
                 <ShowcaseScreen screenId={selectedItem.id} />
               </div>
 
               {/* Project Details */}
               <div className="mt-5 px-1">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#eaf2ff] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0067F4]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#eaf3ff] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1665f5]">
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     {selectedItem.category}
                   </span>
-                  <span className="rounded-full bg-[#f0f0f0] px-3 py-1 text-xs font-medium text-[#323745]">
+                  <span className="rounded-full border border-[#d6e6fa] bg-[#f4f9ff] px-3 py-1 text-xs font-medium text-[#071630]">
                     {selectedItem.metrics}
                   </span>
-                  <span className="font-mono text-xs text-[#6b7280]">
+                  <span className="font-mono text-xs text-[#647b9c]">
                     {selectedItem.domain}
                   </span>
                 </div>
 
                 <h2
                   id="playground-modal-title"
-                  className="mt-3 font-display text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111827]"
+                  className="mt-3 font-display text-2xl font-bold tracking-[-0.03em] text-[#071630] sm:text-3xl"
                 >
                   {selectedItem.title}
                 </h2>
-                <p className="mt-1 text-sm font-medium text-[#0067F4]">
+                <p className="mt-1 text-sm font-medium text-[#1665f5]">
                   {selectedItem.highlight} — {selectedItem.tagline}
                 </p>
-                <p className="mt-3 text-[15px] leading-relaxed text-[#50576b]">
+                <p className="mt-3 text-[15px] leading-relaxed text-[#42597a]">
                   {selectedItem.description}
                 </p>
 
@@ -490,16 +490,16 @@ export function PlaygroundCanvas() {
                         service: category,
                       });
                     }}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#151619] px-5 py-3 text-sm font-medium text-white button-shadow transition-colors hover:bg-[#2a2c32]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#071630] px-5 py-3 text-sm font-medium text-white button-shadow transition-colors hover:bg-[#0f2b5c]"
                   >
-                    <Calendar className="h-4 w-4" aria-hidden="true" />
+                    <Calendar className="h-4 w-4 text-[#38bdf8]" aria-hidden="true" />
                     <span>Book a 30-Min call</span>
                   </button>
 
                   {hasCaseStudy && (
                     <Link
                       href={`/projects/${selectedItem.slug}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-black/12 bg-white px-5 py-3 text-sm font-medium text-[#111827] transition-colors hover:border-[#0067F4] hover:text-[#0067F4]"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#cfe3ff] bg-white px-5 py-3 text-sm font-medium text-[#071630] transition-colors hover:border-[#1665f5] hover:text-[#1665f5]"
                     >
                       <span>View Case Study</span>
                       <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -512,9 +512,9 @@ export function PlaygroundCanvas() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-[#1ebe5d]"
+                    className="inline-flex items-center gap-2 rounded-full border border-[#cfe3ff] bg-[#f4f9ff] px-5 py-3 text-sm font-semibold text-[#071630] transition-colors hover:border-[#9ec5fe] hover:bg-[#e6f1ff]"
                   >
-                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4 text-[#16a34a]" aria-hidden="true" />
                     <span>WhatsApp</span>
                   </a>
                 </div>

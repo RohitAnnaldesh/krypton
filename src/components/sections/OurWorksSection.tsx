@@ -9,23 +9,23 @@ import { FEATURED_WORKS } from "@/data/krypton";
 
 /**
  * Section 9 — Our Works (#our-works)
- * Replicates CodeDale's 4 tall aspect-[4/5] icy-blue gradient case study cards
- * with ambient #0067F4 blur orb, oversized browser mockup, floating inset detail card,
- * and frosted bottom title bar.
+ * Preserves the exact 2×2 tall aspect-[4/5] icy-blue gradient case study showcase
+ * with ambient #1665f5 blur orb, oversized browser mockup, floating inset detail card,
+ * and frosted bottom title bar — harmonized to KRYPTON's White / Light-Blue / Dark-Blue system.
  */
 export function OurWorksSection() {
   return (
     <section
       id="our-works"
-      className="bg-[#f5f5f5] px-5 scroll-mt-10 cv-auto"
+      className="bg-white px-5 scroll-mt-10 cv-auto"
     >
       <div className="max-w-[1100px] mx-auto dashed-x-custom">
         {/* Heading */}
         <Reveal className="pt-16 pb-12 px-4 text-center">
-          <h2 className="font-display text-[32px] md:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-black">
+          <h2 className="font-display text-[32px] md:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#071630]">
             Our Works
           </h2>
-          <p className="mt-3 max-w-[540px] mx-auto text-[14px] md:text-[15px] leading-[1.5] text-[#50576b]">
+          <p className="mt-3 max-w-[540px] mx-auto text-[14px] md:text-[15px] leading-[1.5] text-[#42597a]">
             Still confused about us? Our Work Speaks for Itself
           </p>
         </Reveal>
@@ -42,41 +42,41 @@ export function OurWorksSection() {
                   <Link
                     key={work.slug}
                     href={href}
-                    className="aspect-[4/5] rounded-[36px] overflow-hidden relative group block shadow-[0_1px_0_rgba(0,0,0,0.04),0_18px_44px_-16px_rgba(0,0,0,0.22)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0067F4]"
+                    className="aspect-[4/5] rounded-[36px] overflow-hidden relative group block border border-[#dceafe] shadow-[0_1px_0_rgba(255,255,255,0.8),0_18px_44px_-16px_rgba(7,22,48,0.2)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#1665f5]"
                     style={{
                       background:
-                        "linear-gradient(165deg, #ffffff 0%, #eef2f9 55%, #dfe8f7 100%)",
+                        "linear-gradient(165deg, #ffffff 0%, #eef5ff 55%, #dcebff 100%)",
                     }}
                   >
-                    {/* Ambient Top-Right #0067F4 Blur Orb */}
+                    {/* Ambient Top-Right #1665f5 Blur Orb */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full bg-[#0067F4] opacity-20 group-hover:opacity-35 blur-3xl transition-opacity duration-500"
+                      className="pointer-events-none absolute -top-12 -right-12 w-56 h-56 rounded-full bg-[#1665f5] opacity-20 group-hover:opacity-35 blur-3xl transition-opacity duration-500"
                     />
 
                     {/* Subtle Dot Pattern */}
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 dot-grid-bg opacity-[0.18]"
+                      className="pointer-events-none absolute inset-0 dot-grid-bg opacity-[0.22]"
                     />
 
                     {/* Top-Left Glass Category Pill */}
                     <div className="relative z-10 pt-5 pl-5 sm:pt-6 sm:pl-6">
-                      <span className="inline-flex items-center rounded-full bg-white/85 backdrop-blur-sm border border-black/5 px-3.5 py-1.5 tracking-[0.16em] text-[11px] font-semibold uppercase text-[#151619] shadow-xs">
+                      <span className="inline-flex items-center rounded-full bg-white/90 backdrop-blur-sm border border-[#cfe3ff] px-3.5 py-1.5 tracking-[0.16em] text-[11px] font-semibold uppercase text-[#071630] shadow-xs">
                         {work.category}
                       </span>
                     </div>
 
                     {/* Oversized Browser Mockup */}
-                    <div className="absolute left-[7%] top-[16%] w-[112%] aspect-[16/10] rounded-[18px] overflow-hidden shadow-[0_28px_50px_-20px_rgba(20,20,60,0.45)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.02]">
+                    <div className="absolute left-[7%] top-[16%] w-[112%] aspect-[16/10] rounded-[18px] overflow-hidden shadow-[0_28px_50px_-20px_rgba(7,22,48,0.36)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.02]">
                       <ShowcaseScreen screenId={work.screenId} />
                     </div>
 
-                    {/* Floating Inset Detail Card + Dark Sparkle Caption Pill */}
+                    {/* Floating Inset Detail Card + Deep-Navy Sparkle Caption Pill */}
                     <div className="absolute bottom-[19%] right-[6%] z-10 w-[58%] flex flex-col items-center transition-transform duration-500 ease-out group-hover:-translate-y-2.5">
-                      <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#0b0b0f] text-white px-3 py-1 text-[10.5px] sm:text-[11px] font-medium shadow-md whitespace-nowrap">
+                      <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#071630] text-white px-3 py-1 text-[10.5px] sm:text-[11px] font-medium border border-[#38bdf8]/25 shadow-md whitespace-nowrap">
                         <Sparkles
-                          className="h-3 w-3 text-white/90 shrink-0"
+                          className="h-3 w-3 text-[#38bdf8] shrink-0"
                           aria-hidden="true"
                         />
                         <span>{work.insetCaption}</span>
@@ -85,11 +85,11 @@ export function OurWorksSection() {
                     </div>
 
                     {/* Bottom Frosted White Bar */}
-                    <div className="absolute bottom-4 inset-x-4 z-20 flex items-center justify-between bg-white/90 md:bg-white/85 md:backdrop-blur-md rounded-full px-5 py-3 border border-white/60 shadow-sm">
-                      <span className="font-display text-[16px] md:text-[18px] font-medium text-[#151619]">
+                    <div className="absolute bottom-4 inset-x-4 z-20 flex items-center justify-between bg-white/90 md:bg-white/85 md:backdrop-blur-md rounded-full px-5 py-3 border border-[#dceafe] shadow-[0_8px_24px_-8px_rgba(7,22,48,0.12)]">
+                      <span className="font-display text-[16px] md:text-[18px] font-medium text-[#071630]">
                         {work.name}
                       </span>
-                      <span className="w-9 h-9 rounded-full bg-[#151619] text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-[#0067F4]">
+                      <span className="w-9 h-9 rounded-full bg-[#071630] text-white flex items-center justify-center transition-colors duration-300 group-hover:bg-[#1665f5]">
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </div>

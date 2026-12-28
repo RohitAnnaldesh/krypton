@@ -51,7 +51,7 @@ const POLICY_SECTIONS = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#f5f5f5] text-[#111827]">
+    <div className="min-h-screen bg-[#ffffff] text-[#071630]">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", item: "/" },
@@ -60,18 +60,18 @@ export default function PrivacyPolicyPage() {
       />
       <Navbar />
 
-      <main className="px-5 pb-20 pt-32 md:pt-36">
+      <main className="bg-gradient-to-b from-[#f4f9ff]/70 via-[#ffffff] to-[#ffffff] px-5 pb-20 pt-32 md:pt-36">
         <div className="mx-auto max-w-[1100px] dashed-x-custom">
           {/* Header */}
           <header className="dashed-y-custom px-6 py-12 sm:px-10 md:py-16">
             <div className="mx-auto max-w-3xl">
-              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#0067F4]">
+              <p className="font-mono text-xs font-medium uppercase tracking-[0.14em] text-[#1665f5]">
                 Legal · Last updated December 2026
               </p>
-              <h1 className="mt-3 font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-[#111827] sm:text-[46px]">
+              <h1 className="mt-3 font-display text-[34px] font-bold leading-[1.12] tracking-[-0.03em] text-[#071630] sm:text-[46px]">
                 Privacy Policy
               </h1>
-              <p className="mt-4 text-[15.5px] leading-relaxed text-[#50576b]">
+              <p className="mt-4 text-[15.5px] leading-relaxed text-[#42597a]">
                 KRYPTON Studio (&ldquo;KRYPTON&rdquo;, &ldquo;we&rdquo;, or
                 &ldquo;our&rdquo;) respects your privacy and handles every
                 founder brief and enquiry with strict confidentiality.
@@ -85,12 +85,12 @@ export default function PrivacyPolicyPage() {
               {POLICY_SECTIONS.map((section) => (
                 <section
                   key={section.heading}
-                  className="rounded-[28px] bg-white p-7 card-shadow sm:p-8"
+                  className="rounded-[28px] border border-[#d6e6fa] bg-white p-7 card-shadow sm:p-8"
                 >
-                  <h2 className="font-display text-xl font-semibold tracking-tight text-[#111827]">
+                  <h2 className="font-display text-xl font-semibold tracking-tight text-[#071630]">
                     {section.heading}
                   </h2>
-                  <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-[#323745]">
+                  <div className="mt-3 space-y-3 text-[15px] leading-relaxed text-[#42597a]">
                     {section.body.map((paragraph) => (
                       <p key={paragraph}>{paragraph}</p>
                     ))}
@@ -99,15 +99,15 @@ export default function PrivacyPolicyPage() {
               ))}
 
               {/* Studio Contact Box */}
-              <div className="rounded-[28px] border border-black/[0.06] bg-[#f0f0f0]/75 p-7 sm:p-8">
-                <p className="font-display text-base font-semibold text-[#111827]">
+              <div className="rounded-[28px] border border-[#cfe3ff] bg-[#f4f9ff] p-7 sm:p-8">
+                <p className="font-display text-base font-semibold text-[#071630]">
                   Questions regarding privacy?
                 </p>
-                <p className="mt-1.5 text-[14.5px] text-[#50576b]">
+                <p className="mt-1.5 text-[14.5px] text-[#42597a]">
                   Email{" "}
                   <a
                     href={KRYPTON_CONTACT.emailHref}
-                    className="font-semibold text-[#0067F4] hover:underline"
+                    className="font-semibold text-[#1665f5] hover:underline"
                   >
                     {KRYPTON_CONTACT.email}
                   </a>{" "}
@@ -115,7 +115,7 @@ export default function PrivacyPolicyPage() {
                   review our{" "}
                   <Link
                     href="/legal/terms-of-service"
-                    className="font-semibold text-[#111827] underline underline-offset-4 hover:text-[#0067F4]"
+                    className="font-semibold text-[#071630] underline decoration-[#c7dcf7] underline-offset-4 hover:text-[#1665f5]"
                   >
                     Terms of Service
                   </Link>

@@ -77,7 +77,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f5f5f5",
+  themeColor: "#ffffff",
   width: "device-width",
   initialScale: 1,
 };
@@ -92,7 +92,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="bg-[#f5f5f5] font-sans text-[#111827] antialiased">
+      <body className="bg-white text-[#071630] font-sans antialiased">
         <MotionProvider>
           <ToastProvider>
             <BookingProvider>

@@ -26,7 +26,10 @@ export default function PlaygroundPage() {
           { name: "Playground", item: "/playground" },
         ]}
       />
-      <main aria-label="KRYPTON 3D Portfolio Playground">
+      <main
+        aria-label="KRYPTON 3D Portfolio Playground"
+        className="min-h-screen bg-[#f4f9ff] text-[#071630]"
+      >
         <h1 className="sr-only">KRYPTON Interactive Portfolio Playground</h1>
         <PlaygroundCanvas />
       </main>

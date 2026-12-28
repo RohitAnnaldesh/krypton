@@ -15,22 +15,24 @@ export function ServiceFaqAccordion({ items }: { items: ServiceFaqItem[] }) {
         return (
           <div
             key={item.question}
-            className="overflow-hidden rounded-[26px] border border-black/[0.06] bg-white card-shadow"
+            className={`overflow-hidden rounded-[26px] border bg-white card-shadow transition-colors ${
+              isOpen ? "border-[#93c5fd]" : "border-[#d6e6fa]"
+            }`}
           >
             <button
               type="button"
               onClick={() => setOpenIdx(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
+              className="group flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left"
             >
-              <span className="font-display text-[16px] font-semibold text-[#111827] sm:text-[17px]">
+              <span className="font-display text-[16px] font-semibold text-[#071630] sm:text-[17px]">
                 {item.question}
               </span>
               <span
                 className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
                   isOpen
-                    ? "bg-[#151619] text-white"
-                    : "bg-[#f0f0f0] text-[#111827]"
+                    ? "bg-[#1665f5] text-white"
+                    : "border border-[#d6e6fa]/80 bg-[#e6f1ff] text-[#071630] group-hover:bg-[#dcebff]"
                 }`}
               >
                 {isOpen ? (
@@ -50,7 +52,7 @@ export function ServiceFaqAccordion({ items }: { items: ServiceFaqItem[] }) {
                   transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="border-t border-black/[0.05] px-6 pb-5 pt-4 text-[15px] leading-relaxed text-[#50576b]">
+                  <p className="border-t border-[#eaf3ff] px-6 pb-5 pt-4 text-[15px] leading-relaxed text-[#42597a]">
                     {item.answer}
                   </p>
                 </m.div>

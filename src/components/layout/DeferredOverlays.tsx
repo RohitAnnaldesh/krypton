@@ -17,9 +17,14 @@ const CookieBanner = dynamic(
   { ssr: false }
 );
 
+const VersionUndoToggle = dynamic(
+  () => import("./VersionUndoToggle").then((m) => m.VersionUndoToggle),
+  { ssr: false }
+);
+
 /**
- * Defers non-critical overlay bundles (`BookCallModal`, `CookieBanner`) out of
- * the initial route payload for lean mobile First Load JS.
+ * Defers non-critical overlay bundles (`BookCallModal`, `CookieBanner`,
+ * `VersionUndoToggle`) out of the initial route payload for lean mobile First Load JS.
  * `BookCallModal` is only mounted & fetched when `isOpen` becomes true.
  */
 export function DeferredOverlays() {
@@ -29,6 +34,7 @@ export function DeferredOverlays() {
     <>
       {isOpen ? <BookCallModal /> : null}
       <CookieBanner />
+      <VersionUndoToggle />
     </>
   );
 }

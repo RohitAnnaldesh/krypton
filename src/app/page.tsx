@@ -33,7 +33,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="min-h-dvh bg-[#f5f5f5] text-[#111827]">
+    <div className="min-h-dvh bg-white text-[#071630]">
       <OrganizationJsonLd />
       <WebSiteJsonLd />
       <FaqPageJsonLd items={FAQ_ITEMS} />

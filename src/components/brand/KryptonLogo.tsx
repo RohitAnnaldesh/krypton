@@ -16,11 +16,11 @@ export interface KryptonLogoProps extends React.HTMLAttributes<HTMLSpanElement> 
   size?: KryptonLogoSize;
   /** Lockup layout: inline (navbar/footer), glyph (icon only), stacked (brand kit), or watermark */
   variant?: KryptonLogoVariant;
-  /** Render crisp white mark + wordmark for dark surfaces (default: false -> #0067F4 brand blue) */
+  /** Render ice-white `#EAF4FF` wordmark for dark surfaces (default: false -> `#071630` midnight navy) */
   dark?: boolean;
   /** Legacy tone compatibility prop */
   tone?: "dark" | "light" | "mono-dark" | "mono-light";
-  /** Legacy compatibility prop (ignored in new clean wordmark) */
+  /** Legacy compatibility prop (ignored in clean lockup) */
   showCoordinate?: boolean;
 }
 
@@ -32,10 +32,10 @@ const GLYPH_SIZES: Record<KryptonLogoSize, string> = {
 };
 
 const WORDMARK_SIZES: Record<KryptonLogoSize, string> = {
-  sm: "text-[17px] tracking-[-0.03em]",
-  md: "text-[20px] tracking-[-0.035em]",
-  lg: "text-[28px] tracking-[-0.04em]",
-  xl: "text-[38px] tracking-[-0.04em]",
+  sm: "text-[15px] tracking-[0.26em]",
+  md: "text-[18px] tracking-[0.26em]",
+  lg: "text-[24px] tracking-[0.26em]",
+  xl: "text-[32px] tracking-[0.26em]",
 };
 
 const STACKED_GLYPH_SIZES: Record<KryptonLogoSize, string> = {
@@ -45,49 +45,179 @@ const STACKED_GLYPH_SIZES: Record<KryptonLogoSize, string> = {
   xl: "h-24 w-24",
 };
 
-function KryptonGlyphSvg({
-  className,
-  color,
-  innerCut,
-}: {
+const INLINE_GAPS: Record<KryptonLogoSize, string> = {
+  sm: "gap-2",
+  md: "gap-2.5",
+  lg: "gap-3.5",
+  xl: "gap-4",
+};
+
+interface KryptonGlyphSvgProps {
   className?: string;
-  color: string;
-  innerCut: string;
-}) {
+  monoColor?: string;
+}
+
+/**
+ * Official faceted crystalline K SVG mark faithfully modeled on KRYPTON's brand emblem.
+ * Uses `React.useId()` so multiple marks on a single page never collide on SVG `<defs>` IDs.
+ */
+function KryptonGlyphSvg({ className, monoColor }: KryptonGlyphSvgProps) {
+  const rawId = React.useId();
+  const uid = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
+
+  const stemId = `k-stem-${uid}`;
+  const armTopId = `k-arm-top-${uid}`;
+  const armRibbonId = `k-arm-ribbon-${uid}`;
+  const stemBevelId = `k-stem-bevel-${uid}`;
+  const legTopId = `k-leg-top-${uid}`;
+  const legBottomId = `k-leg-bottom-${uid}`;
+
+  if (monoColor) {
+    return (
+      <svg
+        viewBox="0 0 100 100"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className={className}
+        aria-hidden="true"
+      >
+        {/* Left vertical stem — luminous top facet */}
+        <polygon points="0,0 26,0 26,42 0,100" fill={monoColor} fillOpacity="0.88" />
+        {/* Upper diagonal arm — upper facet */}
+        <polygon points="65,0 100,0 26,42" fill={monoColor} fillOpacity="0.96" />
+        {/* Upper diagonal arm — lower ribbon sweeping to stem base */}
+        <polygon points="100,0 26,79.5 0,100 26,42" fill={monoColor} fillOpacity="0.72" />
+        {/* Left stem — diagonal bottom-left bevel */}
+        <polygon points="0,100 26,79.5 26,100" fill={monoColor} fillOpacity="0.58" />
+        {/* Lower diagonal leg — upper facet */}
+        <polygon points="58.2,55.3 100,100 40.8,74" fill={monoColor} fillOpacity="0.84" />
+        {/* Lower diagonal leg — lower facet */}
+        <polygon points="40.8,74 100,100 64.8,100" fill={monoColor} fillOpacity="0.62" />
+      </svg>
+    );
+  }
+
   return (
     <svg
-      viewBox="0 0 40 40"
+      viewBox="0 0 100 100"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
       aria-hidden="true"
     >
-      {/* Dynamic precision arc / orbital frame */}
-      <path
-        d="M20 3.5C29.1127 3.5 36.5 10.8873 36.5 20C36.5 29.1127 29.1127 36.5 20 36.5C12.712 36.5 6.526 31.775 4.33 25.22L9.82 23.38C11.24 27.64 15.26 30.7 20 30.7C25.91 30.7 30.7 25.91 30.7 20C30.7 14.09 25.91 9.3 20 9.3C15.26 9.3 11.24 12.36 9.82 16.62L4.33 14.78C6.526 8.225 12.712 3.5 20 3.5Z"
-        fill={color}
-      />
-      {/* Precision geometric K core */}
-      <circle cx="14.5" cy="20" r="8.5" fill={color} />
-      {/* Sculpted 4-point spark / K prism cut inside core */}
-      <path
-        d="M11.6 15.2H14.1V18.85L17.4 15.2H20.3L16.35 19.65L20.55 24.8H17.55L14.1 20.55V24.8H11.6V15.2Z"
-        fill={innerCut}
-      />
-      {/* Directional momentum notch accents */}
-      <path
-        d="M25.6 12.6L28.1 14.2L25.6 15.8V12.6Z"
-        fill={innerCut}
-        fillOpacity="0.92"
-      />
+      <defs>
+        {/* Left stem: luminous sky-cyan top sweeping into electric blue */}
+        <linearGradient
+          id={stemId}
+          x1="13"
+          y1="0"
+          x2="8"
+          y2="100"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#22E0FF" />
+          <stop offset="54%" stopColor="#0AB8FF" />
+          <stop offset="100%" stopColor="#1665F5" />
+        </linearGradient>
+
+        {/* Upper arm top facet: crisp bright ice-cyan */}
+        <linearGradient
+          id={armTopId}
+          x1="98"
+          y1="2"
+          x2="28"
+          y2="41"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#26E4FF" />
+          <stop offset="100%" stopColor="#0BB6FF" />
+        </linearGradient>
+
+        {/* Upper arm lower ribbon: deep electric-royal sweeping down to stem base */}
+        <linearGradient
+          id={armRibbonId}
+          x1="92"
+          y1="8"
+          x2="10"
+          y2="96"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#1A75FF" />
+          <stop offset="52%" stopColor="#1665F5" />
+          <stop offset="100%" stopColor="#164BD0" />
+        </linearGradient>
+
+        {/* Left stem diagonal bottom-left dark-cobalt bevel */}
+        <linearGradient
+          id={stemBevelId}
+          x1="26"
+          y1="80"
+          x2="4"
+          y2="100"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#1D54E8" />
+          <stop offset="100%" stopColor="#1038B8" />
+        </linearGradient>
+
+        {/* Lower diagonal leg upper facet: bright sky-blue */}
+        <linearGradient
+          id={legTopId}
+          x1="94"
+          y1="94"
+          x2="45"
+          y2="66"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#0EC7FF" />
+          <stop offset="100%" stopColor="#0095F6" />
+        </linearGradient>
+
+        {/* Lower diagonal leg lower facet: deep royal-blue */}
+        <linearGradient
+          id={legBottomId}
+          x1="44"
+          y1="76"
+          x2="96"
+          y2="100"
+          gradientUnits="userSpaceOnUse"
+        >
+          <stop offset="0%" stopColor="#1854E0" />
+          <stop offset="100%" stopColor="#1137A8" />
+        </linearGradient>
+      </defs>
+
+      {/* Anti-seam precision base underlays */}
+      <path d="M0 0H26V42L65 0H100L26 79.5V100H0V0Z" fill="#1665F5" />
+      <path d="M58.2 55.3L100 100H64.8L40.8 74L58.2 55.3Z" fill="#1455DF" />
+
+      {/* Facet 1: Left vertical stem — luminous sky-cyan to electric blue */}
+      <polygon points="0,0 26,0 26,42 0,100" fill={`url(#${stemId})`} />
+
+      {/* Facet 2: Upper diagonal arm — bright ice-cyan upper facet */}
+      <polygon points="65,0 100,0 26,42" fill={`url(#${armTopId})`} />
+
+      {/* Facet 3: Upper diagonal arm — deep electric-royal lower ribbon */}
+      <polygon points="100,0 26,79.5 0,100 26,42" fill={`url(#${armRibbonId})`} />
+
+      {/* Facet 4: Stem bottom-left diagonal dark-cobalt bevel */}
+      <polygon points="0,100 26,79.5 26,100" fill={`url(#${stemBevelId})`} />
+
+      {/* Facet 5: Lower diagonal leg — sky-blue upper facet (separated by signature diagonal notch) */}
+      <polygon points="58.2,55.3 100,100 40.8,74" fill={`url(#${legTopId})`} />
+
+      {/* Facet 6: Lower diagonal leg — deep royal-blue lower facet */}
+      <polygon points="40.8,74 100,100 64.8,100" fill={`url(#${legBottomId})`} />
     </svg>
   );
 }
 
 /**
- * KRYPTON Geometric Brand Mark & Wordmark
+ * KRYPTON Official Faceted Crystalline Brand Mark & Wordmark
  *
- * Signature `#0067F4` brand blue emblem + crisp geometric `KRYPTON` wordmark.
+ * Features the multi-facet crystalline geometric `K` prism paired with the
+ * wide-tracked uppercase `K R Y P T O N` display wordmark (`#071630` on light
+ * surfaces, `#EAF4FF` on dark surfaces).
  * Supports `inline`, `glyph`, `stacked`, and `watermark` lockups.
  */
 export function KryptonLogo({
@@ -113,37 +243,33 @@ export function KryptonLogo({
 
   const isInverted = dark || tone === "light" || tone === "mono-light";
   const isMonoDark = tone === "mono-dark";
+  const isMonoLight = tone === "mono-light";
 
-  const primaryColor = isInverted
-    ? "#FFFFFF"
-    : isMonoDark
-      ? "#151619"
-      : "#0067F4";
-  const innerCut = isInverted ? "#151619" : "#FFFFFF";
-  const textColorClass = isInverted
-    ? "text-white"
-    : isMonoDark
-      ? "text-[#151619]"
-      : "text-[#0067F4]";
+  const monoGlyphColor = isMonoDark
+    ? "#071630"
+    : isMonoLight
+      ? "#EAF4FF"
+      : undefined;
+
+  const textColorClass = isInverted ? "text-[#EAF4FF]" : "text-[#071630]";
 
   if (resolvedVariant === "watermark") {
     return (
       <span
         aria-hidden="true"
         className={cn(
-          "inline-flex items-center justify-center gap-4 sm:gap-6 select-none pointer-events-none leading-none",
+          "inline-flex items-center justify-center gap-5 sm:gap-8 select-none pointer-events-none leading-none",
           className
         )}
         {...props}
       >
         <KryptonGlyphSvg
-          className="h-[clamp(5.5rem,14vw,13rem)] w-[clamp(5.5rem,14vw,13rem)] shrink-0"
-          color={primaryColor}
-          innerCut={innerCut}
+          className="h-[clamp(4.5rem,11.5vw,10.5rem)] w-[clamp(4.5rem,11.5vw,10.5rem)] shrink-0"
+          monoColor={monoGlyphColor}
         />
         <span
           className={cn(
-            "font-display font-extrabold tracking-[-0.04em] text-[clamp(4.5rem,13.5vw,12.5rem)] leading-none",
+            "font-display font-semibold uppercase tracking-[0.26em] text-[clamp(3.25rem,9.5vw,9rem)] leading-none",
             textColorClass
           )}
         >
@@ -156,13 +282,15 @@ export function KryptonLogo({
   if (resolvedVariant === "glyph") {
     return (
       <span
-        className={cn("inline-flex shrink-0 items-center justify-center select-none", className)}
+        className={cn(
+          "inline-flex shrink-0 items-center justify-center select-none",
+          className
+        )}
         {...props}
       >
         <KryptonGlyphSvg
           className={GLYPH_SIZES[size]}
-          color={primaryColor}
-          innerCut={innerCut}
+          monoColor={monoGlyphColor}
         />
       </span>
     );
@@ -172,19 +300,18 @@ export function KryptonLogo({
     return (
       <span
         className={cn(
-          "inline-flex flex-col items-center justify-center gap-2.5 select-none text-center",
+          "inline-flex flex-col items-center justify-center gap-3 select-none text-center",
           className
         )}
         {...props}
       >
         <KryptonGlyphSvg
           className={STACKED_GLYPH_SIZES[size]}
-          color={primaryColor}
-          innerCut={innerCut}
+          monoColor={monoGlyphColor}
         />
         <span
           className={cn(
-            "font-display font-bold leading-none",
+            "font-display font-semibold uppercase leading-none pl-[0.26em]",
             WORDMARK_SIZES[size],
             textColorClass
           )}
@@ -199,7 +326,8 @@ export function KryptonLogo({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 select-none align-middle",
+        "inline-flex items-center select-none align-middle",
+        INLINE_GAPS[size],
         className
       )}
       {...props}
@@ -207,13 +335,12 @@ export function KryptonLogo({
       {variant !== "wordmark" && (
         <KryptonGlyphSvg
           className={cn("shrink-0", GLYPH_SIZES[size])}
-          color={primaryColor}
-          innerCut={innerCut}
+          monoColor={monoGlyphColor}
         />
       )}
       <span
         className={cn(
-          "font-display font-bold leading-none",
+          "font-display font-semibold uppercase leading-none",
           WORDMARK_SIZES[size],
           textColorClass
         )}

@@ -11,7 +11,7 @@ import { BrandColorPalette } from "./BrandInteractive";
 export const metadata: Metadata = createPageMetadata({
   title: "Brand Assets & Guidelines",
   description:
-    "Official KRYPTON brand guidelines — logo variations (Glyph, Inline, Stacked), misuse rules, interactive color palette (#0067F4, #001A49, #000000, #FFFFFF), and Plus Jakarta Sans & Inter typography.",
+    "Official KRYPTON brand guidelines — faceted crystalline K mark + wide-tracked K R Y P T O N lockups (Glyph, Inline, Stacked, Dark Mode), misuse rules, color palette (#FFFFFF, #EAF3FF, #14C8FF, #1665F5, #071630), and Plus Jakarta Sans & Inter typography.",
   path: "/brand",
   keywords: [
     "KRYPTON Brand Kit",
@@ -24,24 +24,24 @@ export const metadata: Metadata = createPageMetadata({
 const THINGS_TO_AVOID = [
   {
     title: "Don't Add Effects",
-    caption: "Never apply heavy drop shadows, neon glows, or gradient strokes to the mark.",
+    caption: "Never apply heavy drop shadows, neon glows, or gradient strokes to the faceted K.",
     demoClass:
-      "drop-shadow-[0_0_16px_rgba(0,103,244,0.85)] blur-[0.4px] contrast-150",
+      "drop-shadow-[0_0_16px_rgba(22,101,245,0.85)] blur-[0.4px] contrast-150",
   },
   {
     title: "Don't Stretch",
-    caption: "Always preserve the original 1:1 proportions when scaling the logo.",
-    demoClass: "scale-x-[1.55] scale-y-[0.72]",
+    caption: "Always preserve the original geometric proportions when scaling the mark or lockup.",
+    demoClass: "scale-x-[1.45] scale-y-[0.72]",
   },
   {
     title: "Don't Flip",
-    caption: "Never mirror or invert the geometric K prism horizontally or vertically.",
+    caption: "Never mirror or invert the crystalline K facets horizontally or vertically.",
     demoClass: "-scale-y-100 -scale-x-100",
   },
   {
     title: "Don't Rotate",
-    caption: "Keep the brand lockup anchored upright on the horizontal baseline.",
-    demoClass: "rotate-[28deg]",
+    caption: "Keep the faceted K and tracked wordmark anchored upright on the baseline.",
+    demoClass: "rotate-[24deg]",
   },
 ];
 
@@ -54,7 +54,7 @@ const TYPE_WEIGHTS = [
 
 export default function BrandPage() {
   return (
-    <div className="min-h-screen bg-[#f5f5f5] text-[#111827]">
+    <div className="min-h-screen bg-[#ffffff] text-[#071630]">
       <BreadcrumbJsonLd
         items={[
           { name: "Home", item: "/" },
@@ -65,24 +65,33 @@ export default function BrandPage() {
 
       <main className="overflow-x-clip">
         {/* Hero with subtle architectural blueprint watermark */}
-        <section className="relative overflow-hidden pb-16 pt-32 sm:pb-20 sm:pt-40">
-          {/* Faint tilted background blueprint watermark matching subpage_brand.png */}
+        <section className="relative overflow-hidden bg-gradient-to-b from-[#f4f9ff] via-[#ffffff] to-[#ffffff] pb-16 pt-32 sm:pb-20 sm:pt-40">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-6 flex justify-center overflow-hidden opacity-[0.06] select-none"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[420px] dot-grid-bg opacity-50 [mask-image:radial-gradient(ellipse_at_top,black_25%,transparent_75%)]"
+          />
+
+          {/* Faint tilted background blueprint watermark */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-10 flex justify-center overflow-hidden opacity-[0.06] select-none"
           >
             <div className="-rotate-3 scale-110">
-              <KryptonLogo variant="watermark" tone="mono-dark" />
+              <KryptonLogo variant="watermark" />
             </div>
           </div>
 
           <div className="relative mx-auto max-w-3xl px-5 text-center">
-            <h1 className="font-display text-[36px] font-bold leading-[1.1] tracking-[-0.035em] text-[#111827] sm:text-[52px]">
+            <span className="inline-flex items-center rounded-full border border-[#cfe3ff] bg-[#eaf3ff] px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-[#1665f5]">
+              Official Brand Identity
+            </span>
+            <h1 className="mt-4 font-display text-[36px] font-bold leading-[1.1] tracking-[-0.035em] text-[#071630] sm:text-[52px]">
               KRYPTON Brand Assets
             </h1>
-            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-[#323745] sm:text-[17px]">
-              Everything you need to show off the KRYPTON brand the right way —
-              logos, colors, and typography, all in one place.
+            <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-[#42597a] sm:text-[17px]">
+              Everything you need to present the faceted-K KRYPTON identity with
+              precision — crystalline emblem lockups, blue-spectrum tokens, and
+              editorial typography.
             </p>
           </div>
         </section>
@@ -90,110 +99,137 @@ export default function BrandPage() {
         {/* Architectural Dashed Blueprint Container */}
         <div className="px-5">
           <div className="mx-auto max-w-[1100px] dashed-x-custom">
-            {/* Logo Philosophy Block (matching subpage_brand.png) */}
+            {/* Logo Philosophy Block */}
             <section className="dashed-y-custom px-6 py-16 sm:px-10 md:py-20">
               <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12">
                 <div className="md:col-span-4 md:text-right">
-                  <p className="font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-[#111827] sm:text-[26px]">
-                    <strong className="font-bold">The KRYPTON logo</strong> is
-                    the embodiment of precision engineering and innovation
+                  <p className="font-display text-2xl font-medium leading-snug tracking-[-0.02em] text-[#071630] sm:text-[26px]">
+                    <strong className="font-bold">The faceted K</strong> is the
+                    embodiment of precision engineering, clarity, and upward
+                    velocity
                   </p>
                 </div>
 
                 <div className="flex justify-center md:col-span-4">
-                  <div className="flex h-36 w-36 items-center justify-center rounded-[32px] bg-white card-shadow sm:h-40 sm:w-40">
-                    <div className="scale-[1.75]">
+                  <div className="flex h-40 w-40 items-center justify-center rounded-[32px] border border-[#d6e6fa] bg-white card-shadow sm:h-44 sm:w-44">
+                    <div className="scale-[1.7]">
                       <KryptonLogo variant="glyph" size="xl" />
                     </div>
                   </div>
                 </div>
 
-                <div className="space-y-4 text-[15px] leading-relaxed text-[#323745] md:col-span-4">
+                <div className="space-y-4 text-[15px] leading-relaxed text-[#42597a] md:col-span-4">
                   <p>
-                    The orbital outer ring and precision geometric &ldquo;K&rdquo;
-                    prism express the balance of solid engineering fundamentals
-                    and rapid creative momentum.
+                    Carved from sharp crystalline blue facets — sweeping from
+                    luminous sky-cyan (<code className="font-mono text-xs text-[#1665f5]">#14C8FF</code>)
+                    into electric royal blue (<code className="font-mono text-xs text-[#1665f5]">#1665F5</code>) —
+                    the geometric &ldquo;K&rdquo; balances architectural discipline
+                    with forward momentum.
                   </p>
                   <p>
-                    At the core, the directional notch signals forward velocity
-                    — uniting clarity, reliability, and unmistakable technical
-                    craft.
+                    Paired with the wide-tracked{" "}
+                    <span className="font-display font-semibold tracking-[0.18em] text-[#071630]">
+                      K R Y P T O N
+                    </span>{" "}
+                    display lockup, the diagonal negative-space notch anchors a
+                    modern, unmistakable flagship mark.
                   </p>
                 </div>
               </div>
             </section>
 
-            {/* Logo Variations: Glyph, Inline, Stacked */}
+            {/* Logo Variations: Glyph, Inline, Stacked, Dark Mode */}
             <section className="px-6 py-16 sm:px-10">
               <div className="text-center">
-                <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-black sm:text-[36px]">
+                <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-[#071630] sm:text-[36px]">
                   Logo Variations
                 </h2>
-                <p className="mx-auto mt-2.5 max-w-xl text-[15px] text-[#50576b]">
-                  Choose the lockup that best fits your canvas while keeping
-                  generous breathing room around the emblem.
+                <p className="mx-auto mt-2.5 max-w-xl text-[15px] text-[#42597a]">
+                  Validated across Pure White and Deep Midnight Navy (
+                  <code className="font-mono text-xs text-[#1665f5]">#071630</code>
+                  ) showcase tiles with generous breathing room around the emblem.
                 </p>
               </div>
 
-              <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-                {/* Glyph */}
-                <div className="flex flex-col rounded-[34px] bg-white p-2 card-shadow">
-                  <div className="flex h-48 items-center justify-center rounded-[26px] bg-[#f5f5f5]">
+              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+                {/* Glyph — Pure White Tile */}
+                <div className="flex flex-col rounded-[34px] border border-[#d6e6fa] bg-white p-2 card-shadow">
+                  <div className="flex h-52 items-center justify-center rounded-[26px] border border-[#eaf3ff] bg-[#ffffff]">
                     <div className="scale-125">
                       <KryptonLogo variant="glyph" size="xl" />
                     </div>
                   </div>
                   <div className="flex items-center justify-between px-4 pb-3 pt-4">
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-[#111827]">
+                      <h3 className="font-display text-lg font-semibold text-[#071630]">
                         Glyph
                       </h3>
-                      <p className="text-xs text-[#50576b]">
+                      <p className="text-xs text-[#42597a]">
                         App icons, favicons &amp; compact avatars
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#eaf2ff] px-3 py-1 font-mono text-[11px] font-semibold text-[#0067F4]">
-                      1:1
+                    <span className="rounded-full bg-[#eaf3ff] px-3 py-1 font-mono text-[11px] font-semibold text-[#1665f5]">
+                      1:1 · Pure White
                     </span>
                   </div>
                 </div>
 
-                {/* Inline */}
-                <div className="flex flex-col rounded-[34px] bg-white p-2 card-shadow">
-                  <div className="flex h-48 items-center justify-center rounded-[26px] bg-[#151619]">
-                    <KryptonLogo variant="inline" size="lg" dark />
+                {/* Inline — Pure White / Soft Sky Tile */}
+                <div className="flex flex-col rounded-[34px] border border-[#d6e6fa] bg-white p-2 card-shadow">
+                  <div className="flex h-52 items-center justify-center rounded-[26px] border border-[#eaf3ff] bg-gradient-to-b from-[#f4f9ff] to-[#ffffff] px-4">
+                    <KryptonLogo variant="inline" size="lg" />
                   </div>
                   <div className="flex items-center justify-between px-4 pb-3 pt-4">
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-[#111827]">
+                      <h3 className="font-display text-lg font-semibold text-[#071630]">
                         Inline
                       </h3>
-                      <p className="text-xs text-[#50576b]">
-                        Navbars, headers &amp; horizontal decks
+                      <p className="text-xs text-[#42597a]">
+                        Navbars, headers &amp; wide-tracked lockups
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#f0f0f0] px-3 py-1 font-mono text-[11px] font-semibold text-[#323745]">
+                    <span className="rounded-full bg-[#eaf3ff] px-3 py-1 font-mono text-[11px] font-semibold text-[#1665f5]">
                       Primary
                     </span>
                   </div>
                 </div>
 
-                {/* Stacked */}
-                <div className="flex flex-col rounded-[34px] bg-white p-2 card-shadow">
-                  <div className="flex h-48 items-center justify-center rounded-[26px] bg-[#0067F4]">
+                {/* Stacked — Deep Midnight Navy Tile */}
+                <div className="flex flex-col rounded-[34px] border border-[#d6e6fa] bg-white p-2 card-shadow">
+                  <div className="flex h-52 items-center justify-center rounded-[26px] bg-[#071630] px-4">
                     <KryptonLogo variant="stacked" size="md" dark />
                   </div>
                   <div className="flex items-center justify-between px-4 pb-3 pt-4">
                     <div>
-                      <h3 className="font-display text-lg font-semibold text-[#111827]">
+                      <h3 className="font-display text-lg font-semibold text-[#071630]">
                         Stacked
                       </h3>
-                      <p className="text-xs text-[#50576b]">
-                        Square covers, badges &amp; print assets
+                      <p className="text-xs text-[#42597a]">
+                        Square covers, badges &amp; presentation decks
                       </p>
                     </div>
-                    <span className="rounded-full bg-[#eaf2ff] px-3 py-1 font-mono text-[11px] font-semibold text-[#0067F4]">
+                    <span className="rounded-full bg-[#071630] px-3 py-1 font-mono text-[11px] font-semibold text-white">
                       Vertical
+                    </span>
+                  </div>
+                </div>
+
+                {/* Dark Mode — Deep Midnight Navy Inline Tile */}
+                <div className="flex flex-col rounded-[34px] border border-[#d6e6fa] bg-white p-2 card-shadow">
+                  <div className="flex h-52 items-center justify-center rounded-[26px] navy-gradient-surface px-4">
+                    <KryptonLogo variant="inline" size="lg" dark />
+                  </div>
+                  <div className="flex items-center justify-between px-4 pb-3 pt-4">
+                    <div>
+                      <h3 className="font-display text-lg font-semibold text-[#071630]">
+                        Dark Mode
+                      </h3>
+                      <p className="text-xs text-[#42597a]">
+                        Deep Midnight Navy (#071630) flagship banners
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-[#071630] px-3 py-1 font-mono text-[11px] font-semibold text-[#38bdf8]">
+                      #071630
                     </span>
                   </div>
                 </div>
@@ -201,14 +237,14 @@ export default function BrandPage() {
             </section>
 
             {/* Things To Avoid: 4-Card Grid */}
-            <section className="dashed-y-custom bg-[#f0f0f0]/65 px-6 py-16 sm:px-10">
+            <section className="dashed-y-custom bg-[#f4f9ff]/80 px-6 py-16 sm:px-10">
               <div className="text-center">
-                <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-black sm:text-[36px]">
+                <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-[#071630] sm:text-[36px]">
                   Things To Avoid
                 </h2>
-                <p className="mx-auto mt-2.5 max-w-xl text-[15px] text-[#50576b]">
+                <p className="mx-auto mt-2.5 max-w-xl text-[15px] text-[#42597a]">
                   To keep the KRYPTON identity sharp and recognizable, please
-                  avoid distorting or altering the brand mark.
+                  avoid distorting or altering the faceted mark.
                 </p>
               </div>
 
@@ -216,24 +252,24 @@ export default function BrandPage() {
                 {THINGS_TO_AVOID.map((rule) => (
                   <div
                     key={rule.title}
-                    className="flex flex-col rounded-[30px] bg-white p-2 card-shadow"
+                    className="flex flex-col rounded-[30px] border border-[#d6e6fa] bg-white p-2 card-shadow"
                   >
-                    <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-[22px] bg-[#fef2f2]/70 ring-1 ring-red-200/60">
+                    <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-[22px] bg-[#fef2f2]/80 ring-1 ring-red-200/70">
                       <span
                         aria-hidden="true"
-                        className="absolute right-3 top-3 flex h-7 w-7 items-center justify-center rounded-full bg-red-500 text-white shadow-sm"
+                        className="absolute right-3 top-3 z-10 flex h-7 w-7 items-center justify-center rounded-full bg-red-500 text-white shadow-sm"
                       >
                         <X className="h-4 w-4" strokeWidth={2.5} />
                       </span>
                       <div className={rule.demoClass}>
-                        <KryptonLogo variant="inline" size="md" />
+                        <KryptonLogo variant="inline" size="sm" />
                       </div>
                     </div>
                     <div className="px-3 pb-3 pt-4">
-                      <h3 className="font-display text-[16px] font-semibold text-[#111827]">
+                      <h3 className="font-display text-[16px] font-semibold text-[#071630]">
                         {rule.title}
                       </h3>
-                      <p className="mt-1 text-[13px] leading-snug text-[#50576b]">
+                      <p className="mt-1 text-[13px] leading-snug text-[#42597a]">
                         {rule.caption}
                       </p>
                     </div>
@@ -245,11 +281,12 @@ export default function BrandPage() {
             {/* Interactive Click-to-Copy Color Palette */}
             <section className="px-6 py-16 sm:px-10">
               <div className="text-center">
-                <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-black sm:text-[36px]">
-                  Color Palette
+                <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-[#071630] sm:text-[36px]">
+                  Official Color Palette
                 </h2>
-                <p className="mx-auto mt-2.5 max-w-xl text-[15px] text-[#50576b]">
-                  Click any swatch to copy its exact HEX value to your clipboard.
+                <p className="mx-auto mt-2.5 max-w-xl text-[15px] text-[#42597a]">
+                  Built on Pure White, Light Sky Blue, Royal Brand Blue, and Deep
+                  Midnight Navy. Click any swatch to copy its HEX value.
                 </p>
               </div>
 
@@ -261,10 +298,10 @@ export default function BrandPage() {
             {/* Typography Specimen: Plus Jakarta Sans & Inter */}
             <section className="dashed-y-custom px-6 py-16 sm:px-10">
               <div className="text-center">
-                <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-black sm:text-[36px]">
+                <h2 className="font-display text-[30px] font-semibold tracking-[-0.025em] text-[#071630] sm:text-[36px]">
                   Typography
                 </h2>
-                <p className="mx-auto mt-2.5 max-w-xl text-[15px] text-[#50576b]">
+                <p className="mx-auto mt-2.5 max-w-xl text-[15px] text-[#42597a]">
                   Two geometric sans-serif families engineered for authoritative
                   headings and crystal-clear interface copy.
                 </p>
@@ -272,39 +309,39 @@ export default function BrandPage() {
 
               <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-2">
                 {/* Plus Jakarta Sans */}
-                <div className="rounded-[34px] bg-white p-7 card-shadow sm:p-8">
+                <div className="rounded-[34px] border border-[#d6e6fa] bg-white p-7 card-shadow sm:p-8">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-[#eaf2ff] px-3 py-1 text-xs font-semibold text-[#0067F4]">
+                    <span className="rounded-full bg-[#eaf3ff] px-3 py-1 text-xs font-semibold text-[#1665f5]">
                       Display &amp; Headings
                     </span>
-                    <span className="font-mono text-xs text-[#6b7280]">
+                    <span className="font-mono text-xs text-[#647b9c]">
                       --font-display
                     </span>
                   </div>
 
-                  <p className="mt-5 font-display text-6xl font-bold tracking-[-0.04em] text-[#111827] sm:text-7xl">
+                  <p className="mt-5 font-display text-6xl font-bold tracking-[-0.04em] text-[#071630] sm:text-7xl">
                     Aa
                   </p>
-                  <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#111827]">
+                  <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[#071630]">
                     Plus Jakarta Sans
                   </h3>
-                  <p className="mt-1 font-display text-sm tracking-wide text-[#50576b]">
+                  <p className="mt-1 font-display text-sm tracking-wide text-[#42597a]">
                     ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz ·
                     0123456789
                   </p>
 
-                  <div className="mt-6 grid grid-cols-2 gap-3 border-t border-black/[0.06] pt-5">
+                  <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#eaf3ff] pt-5">
                     {TYPE_WEIGHTS.map((w) => (
                       <div
                         key={`pjs-${w.weight}`}
-                        className="rounded-2xl bg-[#f5f5f5] px-4 py-3"
+                        className="rounded-2xl border border-[#d6e6fa]/80 bg-[#f4f9ff] px-4 py-3"
                       >
                         <p
-                          className={`font-display text-base text-[#111827] ${w.className}`}
+                          className={`font-display text-base text-[#071630] ${w.className}`}
                         >
                           {w.label}
                         </p>
-                        <p className="font-mono text-[11px] text-[#6b7280]">
+                        <p className="font-mono text-[11px] text-[#647b9c]">
                           Weight {w.weight}
                         </p>
                       </div>
@@ -313,39 +350,39 @@ export default function BrandPage() {
                 </div>
 
                 {/* Inter */}
-                <div className="rounded-[34px] bg-white p-7 card-shadow sm:p-8">
+                <div className="rounded-[34px] border border-[#d6e6fa] bg-white p-7 card-shadow sm:p-8">
                   <div className="flex items-center justify-between gap-3">
-                    <span className="rounded-full bg-[#f0f0f0] px-3 py-1 text-xs font-semibold text-[#323745]">
+                    <span className="rounded-full border border-[#cfe3ff] bg-[#f4f9ff] px-3 py-1 text-xs font-semibold text-[#071630]">
                       Body &amp; Interface UI
                     </span>
-                    <span className="font-mono text-xs text-[#6b7280]">
+                    <span className="font-mono text-xs text-[#647b9c]">
                       --font-sans
                     </span>
                   </div>
 
-                  <p className="mt-5 font-sans text-6xl font-bold tracking-[-0.03em] text-[#111827] sm:text-7xl">
+                  <p className="mt-5 font-sans text-6xl font-bold tracking-[-0.03em] text-[#071630] sm:text-7xl">
                     Aa
                   </p>
-                  <h3 className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#111827]">
+                  <h3 className="mt-2 font-sans text-2xl font-bold tracking-tight text-[#071630]">
                     Inter
                   </h3>
-                  <p className="mt-1 font-sans text-sm tracking-wide text-[#50576b]">
+                  <p className="mt-1 font-sans text-sm tracking-wide text-[#42597a]">
                     ABCDEFGHIJKLMNOPQRSTUVWXYZ · abcdefghijklmnopqrstuvwxyz ·
                     0123456789
                   </p>
 
-                  <div className="mt-6 grid grid-cols-2 gap-3 border-t border-black/[0.06] pt-5">
+                  <div className="mt-6 grid grid-cols-2 gap-3 border-t border-[#eaf3ff] pt-5">
                     {TYPE_WEIGHTS.map((w) => (
                       <div
                         key={`inter-${w.weight}`}
-                        className="rounded-2xl bg-[#f5f5f5] px-4 py-3"
+                        className="rounded-2xl border border-[#d6e6fa]/80 bg-[#f4f9ff] px-4 py-3"
                       >
                         <p
-                          className={`font-sans text-base text-[#111827] ${w.className}`}
+                          className={`font-sans text-base text-[#071630] ${w.className}`}
                         >
                           {w.label}
                         </p>
-                        <p className="font-mono text-[11px] text-[#6b7280]">
+                        <p className="font-mono text-[11px] text-[#647b9c]">
                           Weight {w.weight}
                         </p>
                       </div>
@@ -355,16 +392,16 @@ export default function BrandPage() {
               </div>
             </section>
 
-            {/* Bottom Brand CTA */}
+            {/* Bottom Deep Midnight Navy CTA */}
             <section className="px-6 py-16 sm:px-10">
-              <div className="rounded-[36px] bg-[#161616] px-6 py-12 text-center text-white cta-shadow sm:px-12 sm:py-16">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#60a5fa]">
+              <div className="rounded-[36px] bg-[#071630] navy-gradient-surface px-6 py-12 text-center text-white cta-shadow sm:px-12 sm:py-16">
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#14c8ff]">
                   KRYPTON Brand Studio
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-semibold tracking-tight sm:text-4xl">
                   Loved our brand identity?
                 </h2>
-                <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-white/70">
+                <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-[#cfe3ff]/85">
                   Let&apos;s craft a distinctive logo system, design tokens, and
                   digital flagship that makes your company unmistakable.
                 </p>
@@ -372,10 +409,10 @@ export default function BrandPage() {
                   <BookCallTriggerButton
                     source="brand-page-cta"
                     service="Logo Designing"
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#111827] shadow-lg transition-transform duration-200 hover:scale-[1.03] hover:bg-[#f0f0f0]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#071630] shadow-lg transition-transform duration-200 hover:scale-[1.03] hover:bg-[#eaf3ff]"
                   >
                     <span>Build My Brand</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    <ArrowRight className="h-4 w-4 text-[#1665f5]" aria-hidden="true" />
                   </BookCallTriggerButton>
                 </div>
               </div>

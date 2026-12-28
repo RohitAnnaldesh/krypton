@@ -1,16 +1,17 @@
 "use client";
 
 import * as React from "react";
+import { m } from "motion/react";
 import { Reveal } from "@/components/motion/Reveal";
 import { StepMockup } from "@/components/visuals/StepMockups";
 import { PROCESS_STEPS } from "@/data/krypton";
 import { cn } from "@/lib/utils";
 
 /**
- * Section 7 — How to Get Started with KRYPTON (#steps)
- * Replicates CodeDale's interactive 3-step spin-slide switcher on #f5f5f5.
- * Desktop: hover or click right cards to spin-slide left stacked StepMockup instances.
- * Mobile: all 3 cards render in solid white with their own inline StepMockup.
+ * Section — Our Process (#steps)
+ * Pure white #ffffff canvas with light-blue architectural rails, interactive 3-step
+ * spin-slide mockup switcher on desktop (gated behind `isDesktop` so mobile mounts
+ * zero hidden desktop mockups), and crisp numbered 01/02/03 cards.
  */
 export function StepsSection() {
   const [activeStep, setActiveStep] = React.useState<0 | 1 | 2>(0);
@@ -25,24 +26,28 @@ export function StepsSection() {
   }, []);
 
   return (
-    <section id="steps" className="bg-[#f5f5f5] px-5 cv-auto">
+    <section id="steps" className="bg-white px-5 cv-auto">
       <div className="max-w-[1100px] mx-auto dashed-x-custom">
         {/* Header */}
         <Reveal className="pt-16 pb-12 px-4 text-center">
-          <h2 className="font-display text-[32px] md:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-black">
-            How to Get Started with KRYPTON
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#cfe3ff] bg-[#eaf3ff] px-3.5 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#1665f5]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#14c8ff]" />
+            OUR PROCESS
+          </span>
+          <h2 className="mt-4 font-display text-[30px] sm:text-[34px] md:text-[40px] font-semibold leading-[1.16] tracking-[-0.03em] text-[#071630]">
+            From First Call to Live Launch — Effortlessly
           </h2>
-          <p className="mt-3 max-w-[540px] mx-auto text-[14px] md:text-[15px] leading-[1.5] text-[#50576b]">
-            Just step away from those traditional old methods of hiring plus
-            managing and see for yourself
+          <p className="mt-3 max-w-[540px] mx-auto text-[14px] md:text-[15px] leading-[1.55] text-[#42597a]">
+            A transparent, founder-friendly cadence built to take your product
+            from raw concept to production without hiring overhead.
           </p>
         </Reveal>
 
         {/* Interactive Two-Column Stage */}
         <div className="dashed-y-custom">
           <Reveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 py-14 px-2 sm:px-6 items-center">
-              {/* Left Column: Stacked Spin-Slide Mockups (Desktop) */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 py-14 px-2 sm:px-6 items-center">
+              {/* Left Column: Stacked Spin-Slide Mockups (Desktop only, gated by isDesktop) */}
               <div className="hidden md:block relative h-[480px] overflow-hidden rounded-[32px]">
                 {isDesktop &&
                   ([0, 1, 2] as const).map((idx) => {
@@ -64,11 +69,12 @@ export function StepsSection() {
                   })}
               </div>
 
-              {/* Right Column: Interactive Step Cards */}
+              {/* Right Column: Interactive Numbered Step Cards */}
               <div className="flex flex-col gap-3">
                 {PROCESS_STEPS.map((step, index) => {
                   const stepIdx = index as 0 | 1 | 2;
                   const isActive = activeStep === stepIdx;
+                  const numBadge = `0${index + 1}`;
 
                   return (
                     <div
@@ -86,26 +92,62 @@ export function StepsSection() {
                         }
                       }}
                       className={cn(
-                        "rounded-3xl p-6 transition-all duration-300 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0067F4]",
+                        "relative overflow-hidden rounded-3xl border p-6 transition-all duration-300 cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1665f5]",
                         isActive
-                          ? "bg-white scale-100 card-shadow"
-                          : "bg-white max-md:card-shadow md:bg-transparent md:scale-90"
+                          ? "bg-white border-[#93c5fd] scale-100 card-shadow"
+                          : "bg-white border-[#dceafe] max-md:card-shadow md:bg-transparent md:border-transparent md:scale-[0.96]"
                       )}
                     >
-                      <span className="block font-display text-[19px] md:text-[21px] font-medium text-black mb-3">
-                        {step.stepNumber}
-                      </span>
-                      <h3 className="font-display text-[16px] md:text-[17px] font-medium text-black mb-1.5">
+                      {/* Royal-Blue Left Accent Bar (Active on Desktop, subtle on Mobile) */}
+                      <m.span
+                        aria-hidden="true"
+                        initial={false}
+                        animate={{
+                          opacity: isActive ? 1 : 0,
+                          scaleY: isActive ? 1 : 0.4,
+                        }}
+                        transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                        className="pointer-events-none absolute left-0 top-5 bottom-5 w-1 origin-center rounded-r-full bg-gradient-to-b from-[#14c8ff] via-[#1665f5] to-[#0f4fd1] max-md:opacity-100 max-md:scale-y-100"
+                      />
+
+                      <div className="flex items-center justify-between gap-3 mb-3">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={cn(
+                              "inline-flex h-8 min-w-[2.25rem] items-center justify-center rounded-xl font-mono text-[12px] font-semibold tracking-tight transition-colors duration-300",
+                              isActive
+                                ? "bg-[#071630] text-white shadow-[0_6px_14px_-4px_rgba(7,22,48,0.4)]"
+                                : "bg-[#eaf3ff] text-[#1665f5]"
+                            )}
+                          >
+                            {numBadge}
+                          </span>
+                          <span className="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-[#647b9c]">
+                            {step.stepNumber}
+                          </span>
+                        </div>
+
+                        {isActive && (
+                          <span className="hidden md:inline-flex items-center gap-1.5 rounded-full bg-[#eaf3ff] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1665f5]">
+                            <span className="h-1.5 w-1.5 rounded-full bg-[#14c8ff]" />
+                            Active
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="font-display text-[17px] md:text-[18px] font-semibold tracking-[-0.015em] text-[#071630] mb-1.5">
                         {step.title}
                       </h3>
-                      <p className="text-[14px] leading-[1.5] text-[#50576b]">
+                      <p className="text-[14px] leading-[1.55] text-[#42597a]">
                         {step.description}
                       </p>
 
-                      {/* Mobile Inline Step Mockup */}
-                      <div className="mt-5 md:hidden rounded-[24px] overflow-hidden">
-                        <StepMockup stepIndex={stepIdx} />
-                      </div>
+                      {/* Mobile Inline Step Mockup (gated behind !isDesktop to trim desktop DOM) */}
+                      {!isDesktop && (
+                        <div className="mt-5 md:hidden rounded-[24px] overflow-hidden">
+                          <StepMockup stepIndex={stepIdx} />
+                        </div>
+                      )}
                     </div>
                   );
                 })}

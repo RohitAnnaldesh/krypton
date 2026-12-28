@@ -2,10 +2,11 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Phone } from "lucide-react";
 import { KryptonLogo } from "@/components/brand/KryptonLogo";
 import { useBooking } from "@/components/context/BookingContext";
 import { useToast } from "@/components/context/ToastContext";
+import { KRYPTON_CONTACT } from "@/data/krypton";
 
 const COMPANY_LINKS = [
   { label: "Services", href: "/#services" },
@@ -17,27 +18,27 @@ const COMPANY_LINKS = [
 ] as const;
 
 const SOCIAL_LINKS = [
-  { label: "Email", href: "mailto:hello@krypton.studio", external: false },
+  { label: "Email", href: KRYPTON_CONTACT.emailHref, external: false },
   {
     label: "WhatsApp",
-    href: "https://wa.me/919030653454?text=Hi%20KRYPTON%2C%20I%27d%20like%20to%20discuss%20a%20project.",
+    href: KRYPTON_CONTACT.getWhatsAppUrl(),
     external: true,
   },
   {
     label: "Instagram",
-    href: "https://instagram.com/krypton.studio",
+    href: KRYPTON_CONTACT.instagram,
     external: true,
   },
   {
     label: "LinkedIn",
-    href: "https://linkedin.com/company/krypton-studio",
+    href: KRYPTON_CONTACT.linkedin,
     external: true,
   },
 ] as const;
 
 /**
- * Watermarked 3-column KRYPTON footer with inline newsletter signup,
- * real KRYPTON contact channels, and cookie preferences trigger.
+ * Watermarked 3-column KRYPTON footer on Soft Sky (#f4f9ff) canvas with
+ * direct phone link, inline newsletter signup, and Saved Backup (v1) access.
  */
 export function Footer() {
   const { openCookiePrefs } = useBooking();
@@ -69,7 +70,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden bg-[#f5f5f5] px-4 pb-12 pt-16 text-[#50576b] sm:px-8">
+    <footer className="relative overflow-hidden border-t border-[#d6e6fa] bg-[#f4f9ff] px-4 pb-12 pt-16 text-[#42597a] sm:px-8">
       {/* Giant Faint Background KRYPTON Watermark */}
       <div
         aria-hidden="true"
@@ -81,7 +82,7 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* 3-Column Footer Grid */}
         <div className="grid grid-cols-1 gap-10 pb-14 md:grid-cols-12 md:gap-8">
-          {/* Col 1: Brand & Blurb */}
+          {/* Col 1: Brand, Studio Blurb & Direct Phone */}
           <div className="md:col-span-4">
             <Link
               href="/"
@@ -90,16 +91,23 @@ export function Footer() {
             >
               <KryptonLogo variant="inline" size="md" />
             </Link>
-            <p className="mt-4 max-w-[260px] text-[14px] leading-relaxed text-[#50576b]">
+            <p className="mt-4 max-w-[270px] text-[14px] leading-relaxed text-[#42597a]">
               Design and engineering studio building web, mobile and AI products
-              for startups and B2B teams.
+              for ambitious startups and B2B teams.
             </p>
+            <a
+              href={KRYPTON_CONTACT.phoneHref}
+              className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#cfe3ff] bg-white px-3.5 py-2 text-[13.5px] font-semibold text-[#071630] shadow-[0_2px_10px_rgba(7,22,48,0.04)] transition-colors duration-200 hover:border-[#1665f5] hover:text-[#1665f5]"
+            >
+              <Phone className="h-3.5 w-3.5 text-[#1665f5]" aria-hidden="true" />
+              <span>{KRYPTON_CONTACT.phoneDisplay}</span>
+            </a>
           </div>
 
           {/* Col 2 Split: Company + Socials */}
           <div className="grid grid-cols-2 gap-8 md:col-span-4">
             <div>
-              <h4 className="mb-4 text-[14px] font-semibold text-[#151619]">
+              <h4 className="mb-4 text-[14px] font-semibold text-[#071630]">
                 Company
               </h4>
               <ul className="space-y-2.5 text-[14px]">
@@ -107,7 +115,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      className="transition-colors duration-200 hover:text-[#151619]"
+                      className="transition-colors duration-200 hover:text-[#1665f5]"
                     >
                       {item.label}
                     </Link>
@@ -117,7 +125,7 @@ export function Footer() {
             </div>
 
             <div>
-              <h4 className="mb-4 text-[14px] font-semibold text-[#151619]">
+              <h4 className="mb-4 text-[14px] font-semibold text-[#071630]">
                 Socials
               </h4>
               <ul className="space-y-2.5 text-[14px]">
@@ -127,11 +135,11 @@ export function Footer() {
                       href={item.href}
                       target={item.external ? "_blank" : undefined}
                       rel={item.external ? "noopener noreferrer" : undefined}
-                      className="group inline-flex items-center gap-1 transition-colors duration-200 hover:text-[#151619]"
+                      className="group inline-flex items-center gap-1 transition-colors duration-200 hover:text-[#1665f5]"
                     >
                       <span>{item.label}</span>
                       <ArrowUpRight
-                        className="h-3.5 w-3.5 text-[#50576b]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#151619]"
+                        className="h-3.5 w-3.5 text-[#42597a]/70 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#1665f5]"
                         aria-hidden="true"
                       />
                     </a>
@@ -143,10 +151,10 @@ export function Footer() {
 
           {/* Col 3: Newsletter */}
           <div className="md:col-span-4">
-            <h4 className="mb-3 text-[14px] font-semibold text-[#151619]">
+            <h4 className="mb-3 text-[14px] font-semibold text-[#071630]">
               Newsletter
             </h4>
-            <p className="mb-5 text-[14px] leading-relaxed text-[#50576b]">
+            <p className="mb-5 text-[14px] leading-relaxed text-[#42597a]">
               Occasional notes on building and launching digital products. No
               spam.
             </p>
@@ -154,7 +162,7 @@ export function Footer() {
             <form
               onSubmit={handleSubscribe}
               noValidate
-              className="flex items-center rounded-full border border-black/[0.06] bg-white p-1.5 pl-4 shadow-[0_2px_10px_rgba(0,0,0,0.03)] transition-all focus-within:border-[#0067F4]/40 focus-within:ring-2 focus-within:ring-[#0067F4]/20"
+              className="flex items-center rounded-full border border-[#cfe3ff] bg-white p-1.5 pl-4 shadow-[0_4px_16px_rgba(7,22,48,0.05)] transition-all focus-within:border-[#1665f5] focus-within:ring-2 focus-within:ring-[#1665f5]/20"
             >
               {/* Anti-spam honeypot */}
               <input
@@ -170,7 +178,7 @@ export function Footer() {
 
               <span
                 aria-hidden="true"
-                className="mr-2 select-none text-[14px] font-medium text-gray-400"
+                className="mr-2 select-none text-[14px] font-medium text-[#42597a]/60"
               >
                 @
               </span>
@@ -182,12 +190,12 @@ export function Footer() {
                 placeholder="Enter your email..."
                 aria-label="Email address"
                 required
-                className="w-full min-w-0 bg-transparent text-[14px] text-[#151619] placeholder:text-gray-400 focus:outline-none"
+                className="w-full min-w-0 bg-transparent text-[14px] text-[#071630] placeholder:text-[#42597a]/60 focus:outline-none"
               />
               <button
                 type="submit"
                 aria-label="Subscribe to newsletter"
-                className="inline-flex h-10 w-14 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#0067F4] text-white transition-colors duration-200 hover:bg-[#0047A8]"
+                className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-[#1665f5] text-white transition-colors duration-200 hover:bg-[#0f4fd1]"
               >
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -195,30 +203,36 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Legal & Preferences Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 pt-6 text-[13.5px] text-[#50576b] sm:flex-row">
+        {/* Bottom Legal, Preferences & Saved Backup Bar */}
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-[#d6e6fa] pt-6 text-[13.5px] text-[#42597a] sm:flex-row">
           <p>©2026 KRYPTON All rights reserved</p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link
               href="/legal/privacy-policy"
-              className="transition-colors hover:text-[#151619]"
+              className="transition-colors hover:text-[#071630]"
             >
               Privacy Policy
             </Link>
             <Link
               href="/legal/terms-of-service"
-              className="transition-colors hover:text-[#151619]"
+              className="transition-colors hover:text-[#071630]"
             >
               Terms of Service
             </Link>
             <button
               type="button"
               onClick={openCookiePrefs}
-              className="cursor-pointer transition-colors hover:text-[#151619]"
+              className="cursor-pointer transition-colors hover:text-[#071630]"
             >
               Cookie preferences
             </button>
+            <Link
+              href="/v1-backup"
+              className="font-medium text-[#1665f5] transition-colors hover:text-[#071630]"
+            >
+              Saved Backup (v1)
+            </Link>
           </div>
         </div>
       </div>

@@ -14,81 +14,95 @@ interface ProblemMorphCardProps {
 }
 
 function ProblemMorphCard({ item, index, isTouch }: ProblemMorphCardProps) {
-  const [active, setActive] = React.useState(false);
+  const [hoverActive, setHoverActive] = React.useState(false);
+  const [tapActive, setTapActive] = React.useState(false);
+  const active = hoverActive || tapActive;
 
-  const handleToggle = () => {
-    setActive((prev) => !prev);
+  const handleTapToggle = () => {
+    setTapActive((prev) => !prev);
   };
 
   return (
     <CardLift
-      delay={index * 0.1}
-      wrapperClassName="w-full max-w-[330px]"
-      className="w-full rounded-[38px] bg-white p-1.5 card-shadow"
+      delay={index * 0.08}
+      wrapperClassName="w-full max-w-[336px]"
+      className="w-full rounded-[32px] border border-[#dceafe] bg-white p-2 card-shadow transition-colors hover:border-[#7cb8ff]"
     >
       <div
         role="button"
         tabIndex={0}
         aria-pressed={active}
-        aria-label={`${item.title}: ${active ? item.solutionLabel : item.problemLabel}. Activate to toggle between problem and KRYPTON solution.`}
+        aria-label={`${item.title}: ${active ? "KRYPTON Solution" : item.problemLabel}. Activate to toggle between problem and KRYPTON solution.`}
         onPointerEnter={(e) => {
           if (e.pointerType === "mouse") {
-            setActive(true);
+            setHoverActive(true);
           }
         }}
         onPointerLeave={(e) => {
           if (e.pointerType === "mouse") {
-            setActive(false);
+            setHoverActive(false);
           }
         }}
-        onClick={handleToggle}
+        onClick={(e) => {
+          if ((e.nativeEvent as PointerEvent).pointerType !== "mouse") {
+            handleTapToggle();
+          }
+        }}
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            handleToggle();
+            handleTapToggle();
           }
         }}
-        className="flex h-full cursor-pointer flex-col rounded-[32px] outline-none select-none focus-visible:ring-2 focus-visible:ring-[#0067F4]"
+        className="flex h-full cursor-pointer flex-col rounded-[26px] outline-none select-none focus-visible:ring-2 focus-visible:ring-[#1665f5]"
       >
-        {/* Visual Well: grayscale at rest -> full vivid color + animated vignette when active */}
-        <div className="relative h-64 w-full overflow-hidden rounded-[32px] bg-[#f5f5f5]">
+        {/* Visual Well: pure Soft Sky #f4f9ff frame with cool muted vignette at rest -> vivid KRYPTON blue when active */}
+        <div className="relative h-60 w-full overflow-hidden rounded-[26px] bg-[#f4f9ff]">
           <div
             className={cn(
-              "h-full w-full transition-[filter] duration-150",
-              active ? "grayscale-0" : "grayscale"
+              "h-full w-full transition-[filter,opacity] duration-200",
+              active ? "saturate-100 opacity-100" : "saturate-[0.28] opacity-90"
             )}
           >
             <ChallengeVisual index={index} active={active} />
           </div>
 
-          {/* Pulsing green touch affordance dot on mobile / touch devices */}
+          {/* Pulsing touch affordance dot on mobile / touch devices */}
           <span
             aria-hidden="true"
             className={cn(
-              "pointer-events-none absolute top-6 right-6 z-20 items-center justify-center rounded-full bg-[#bbf7d0]/70 p-1.5",
+              "pointer-events-none absolute top-5 right-5 z-20 items-center justify-center rounded-full bg-[#cfe3ff]/80 p-1.5",
               isTouch ? "flex" : "flex md:hidden"
             )}
           >
-            <span className="pulse-ring h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
+            <span className="pulse-ring h-2.5 w-2.5 rounded-full bg-[#1665f5]" />
           </span>
         </div>
 
         {/* Badge + Title + Animated Problem/Solution Copy Swap */}
-        <div className="flex flex-1 flex-col px-5 pt-5 pb-6 text-left">
+        <div className="flex flex-1 flex-col px-4 pt-5 pb-5 text-left">
           <div>
             <span
               className={cn(
-                "inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors duration-200",
+                "inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-semibold transition-all duration-200",
                 active
-                  ? "bg-green-100/60 text-green-500"
-                  : "bg-red-100/60 text-red-500"
+                  ? "border-[#bfdbfe] bg-[#eaf3ff] text-[#1665f5]"
+                  : "border-rose-200/80 bg-rose-50 text-rose-600"
               )}
             >
-              {active ? item.solutionLabel : item.problemLabel}
+              {active && (
+                <span
+                  aria-hidden="true"
+                  className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-[#1665f5] text-[9px] text-white"
+                >
+                  ✓
+                </span>
+              )}
+              {active ? "KRYPTON Solution" : item.problemLabel}
             </span>
           </div>
 
-          <h3 className="mt-3 font-display text-[19px] font-medium leading-snug tracking-tight text-[#111827]">
+          <h3 className="mt-3 font-display text-[19px] font-semibold leading-snug tracking-tight text-[#071630]">
             {item.title}
           </h3>
 
@@ -99,8 +113,8 @@ function ProblemMorphCard({ item, index, isTouch }: ProblemMorphCardProps) {
                 initial={{ opacity: 0, y: active ? 16 : -16 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: active ? -16 : 16 }}
-                transition={{ duration: 0.15, ease: "easeInOut" }}
-                className="text-sm leading-relaxed text-[#4b5563]"
+                transition={{ duration: 0.16, ease: "easeInOut" }}
+                className="text-sm leading-relaxed text-[#42597a]"
               >
                 {active ? item.solutionCopy : item.problemCopy}
               </m.p>
@@ -124,18 +138,23 @@ export function ProblemsSection() {
   }, []);
 
   return (
-    <section id="problems" className="bg-[#f5f5f5] px-5 cv-auto">
+    <section id="problems" className="bg-white px-5 cv-auto">
       <div className="mx-auto max-w-[1100px] dashed-x-custom">
-        <div className="px-5 pt-14 pb-10 text-center">
+        <div className="px-5 pt-16 pb-10 text-center">
           <Reveal>
-            <h2 className="mx-auto max-w-[660px] font-display text-[32px] font-semibold leading-[1.2] tracking-[-0.9px] text-black md:text-[36px]">
+            <div className="mb-4 flex justify-center">
+              <span className="inline-flex items-center rounded-full bg-[#eaf3ff] px-3.5 py-1 text-xs font-semibold tracking-wide text-[#1665f5] uppercase">
+                THE GAP
+              </span>
+            </div>
+            <h2 className="mx-auto max-w-[660px] font-display text-[32px] font-semibold leading-[1.18] tracking-[-0.9px] text-[#071630] md:text-[38px]">
               The Challenges Modern Businesses Face
             </h2>
           </Reveal>
         </div>
 
         <div className="dashed-y-custom px-5 py-12">
-          <div className="grid grid-cols-1 justify-items-center gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 justify-items-center gap-7 md:grid-cols-2 lg:grid-cols-3">
             {CHALLENGES_DATA.map((item, index) => (
               <ProblemMorphCard
                 key={item.id}

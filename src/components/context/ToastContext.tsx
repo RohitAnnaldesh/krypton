@@ -104,15 +104,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
               role="status"
               className={cn(
-                "pointer-events-auto flex items-start gap-3 rounded-2xl border border-black/[0.07] bg-white px-4 py-3.5 text-[#151619] shadow-[0_12px_32px_-8px_rgba(0,0,0,0.16)]"
+                "pointer-events-auto flex items-start gap-3 rounded-2xl border border-[#cfe3ff] bg-white px-4 py-3.5 text-[#071630] shadow-[0_14px_36px_-10px_rgba(7,22,48,0.18)]"
               )}
             >
               <span className="mt-0.5 shrink-0">
                 {item.variant === "success" && (
-                  <CheckCircle2 className="h-4 w-4 text-[#22c55e]" aria-hidden="true" />
+                  <CheckCircle2 className="h-4 w-4 text-[#10b981]" aria-hidden="true" />
                 )}
                 {item.variant === "info" && (
-                  <Info className="h-4 w-4 text-[#0067F4]" aria-hidden="true" />
+                  <Info className="h-4 w-4 text-[#1665f5]" aria-hidden="true" />
                 )}
                 {item.variant === "error" && (
                   <AlertCircle className="h-4 w-4 text-[#ef4444]" aria-hidden="true" />
@@ -120,11 +120,11 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               </span>
 
               <div className="min-w-0 flex-1">
-                <p className="text-[13.5px] font-medium leading-snug text-[#151619]">
+                <p className="text-[13.5px] font-semibold leading-snug text-[#071630]">
                   {item.message}
                 </p>
                 {item.description && (
-                  <p className="mt-0.5 text-[12.5px] leading-snug text-[#50576b]">
+                  <p className="mt-0.5 text-[12.5px] leading-snug text-[#42597a]">
                     {item.description}
                   </p>
                 )}
@@ -134,7 +134,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => dismiss(item.id)}
                 aria-label="Dismiss notification"
-                className="shrink-0 rounded-full p-1 text-gray-400 transition-colors hover:bg-gray-100 hover:text-[#151619] cursor-pointer"
+                className="cursor-pointer shrink-0 rounded-full p-1 text-[#42597a]/70 transition-colors hover:bg-[#eaf3ff] hover:text-[#071630]"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>

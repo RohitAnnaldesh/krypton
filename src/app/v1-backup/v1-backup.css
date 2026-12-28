@@ -1,0 +1,29 @@
+.v1-backup-scope {
+  background-color: #f5f5f5;
+  color: #111827;
+  min-height: 100vh;
+}
+
+.v1-backup-scope * {
+  border-color: inherit;
+}
+
+.v1-backup-scope .border-slate-200,
+.v1-backup-scope .border-gray-200 {
+  border-color: #d5d5d5 !important;
+}
+
+.v1-backup-scope .bg-white {
+  background-color: #ffffff;
+}
+
+.v1-backup-scope .text-slate-900,
+.v1-backup-scope .text-gray-900,
+.v1-backup-scope .text-[#111827] {
+  color: #111827;
+}
+
+.v1-backup-scope .text-slate-600,
+.v1-backup-scope .text-gray-600 {
+  color: #4b5563;
+}

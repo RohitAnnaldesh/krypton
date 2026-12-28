@@ -55,9 +55,9 @@ export const KRYPTON_TOKENS = {
     ],
     text: [
       {
-        name: "Deep Charcoal",
+        name: "Deep Midnight Navy",
         token: "--color-ink-primary",
-        hex: "#171717",
+        hex: "#071630",
         usage: "Primary headings, display typography, high-emphasis copy.",
       },
       {
