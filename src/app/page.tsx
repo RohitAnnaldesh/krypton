@@ -15,6 +15,7 @@ import { StepsSection } from "@/components/sections/StepsSection";
 import { WorkShowcaseMarquee } from "@/components/sections/WorkShowcaseMarquee";
 import {
   FaqPageJsonLd,
+  HowToJsonLd,
   OrganizationJsonLd,
   WebSiteJsonLd,
 } from "@/components/seo/JsonLd";
@@ -37,6 +38,7 @@ export default function HomePage() {
       <OrganizationJsonLd />
       <WebSiteJsonLd />
       <FaqPageJsonLd items={FAQ_ITEMS} />
+      <HowToJsonLd />
 
       <Navbar />
 

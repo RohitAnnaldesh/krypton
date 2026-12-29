@@ -63,7 +63,7 @@ export function ComparisonSection() {
   return (
     <section
       id="why-choose-us"
-      className="bg-[#f4f9ff] px-5 scroll-mt-10 cv-auto"
+      className="bg-[#f4f9ff] bg-sky-wash px-5 scroll-mt-10 cv-auto"
     >
       <div className="max-w-[1100px] mx-auto dashed-x-custom">
         {/* Section Heading */}
@@ -115,7 +115,7 @@ export function ComparisonSection() {
                   <div
                     aria-hidden="true"
                     style={{ gridRow: `1 / span ${rowCount + 1}` }}
-                    className="col-start-2 col-end-3 navy-gradient-surface text-white rounded-[24px] shadow-[0_24px_60px_-15px_rgba(7,22,48,0.4)] border border-[#2563eb]/40 z-10 -mb-2 pointer-events-none"
+                    className="col-start-2 col-end-3 bg-[#071630] navy-gradient-surface bg-navy-mesh text-white rounded-[24px] shadow-[0_24px_60px_-15px_rgba(7,22,48,0.4)] border border-[#2563eb]/40 z-10 -mb-2 pointer-events-none"
                   />
 
                   {/* Row 1: Column Headers */}

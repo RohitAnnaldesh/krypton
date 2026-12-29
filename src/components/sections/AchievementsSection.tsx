@@ -70,7 +70,7 @@ export function AchievementsSection() {
   return (
     <section
       id="achievements"
-      className="bg-white px-5 scroll-mt-16 cv-auto"
+      className="bg-white bg-krypton-atmosphere px-5 scroll-mt-16 cv-auto"
     >
       <div className="max-w-[1100px] mx-auto dashed-x-custom">
         {/* Heading */}
@@ -108,7 +108,7 @@ export function AchievementsSection() {
                 />
 
                 {/* Left Flanking Screen */}
-                <div className="absolute left-3 bottom-4 w-[134px] h-[168px] rounded-2xl overflow-hidden border-[3px] border-white shadow-md -rotate-6 transition-transform duration-300 ease-in-out -translate-x-10 group-hover:translate-x-0 bg-white">
+                <div className="absolute left-3 bottom-4 w-[134px] h-[168px] rounded-2xl overflow-hidden border-[3px] border-white shadow-md -rotate-6 transition-transform duration-300 ease-in-out -translate-x-10 group-hover:translate-x-0 bg-white will-change-transform">
                   <ShowcaseScreen
                     screenId={brandsServed.previewScreenIds[0]}
                     compact
@@ -116,7 +116,7 @@ export function AchievementsSection() {
                 </div>
 
                 {/* Right Flanking Screen */}
-                <div className="absolute right-3 bottom-4 w-[134px] h-[168px] rounded-2xl overflow-hidden border-[3px] border-white shadow-md rotate-6 transition-transform duration-300 ease-in-out translate-x-10 group-hover:translate-x-0 bg-white">
+                <div className="absolute right-3 bottom-4 w-[134px] h-[168px] rounded-2xl overflow-hidden border-[3px] border-white shadow-md rotate-6 transition-transform duration-300 ease-in-out translate-x-10 group-hover:translate-x-0 bg-white will-change-transform">
                   <ShowcaseScreen
                     screenId={brandsServed.previewScreenIds[2]}
                     compact
@@ -124,7 +124,7 @@ export function AchievementsSection() {
                 </div>
 
                 {/* Center Focal Screen */}
-                <div className="relative z-10 w-[184px] h-[204px] rounded-2xl overflow-hidden border-[3px] border-white shadow-[0_18px_40px_-14px_rgba(7,22,48,0.28)] transition-transform duration-300 ease-in-out scale-150 translate-y-10 group-hover:scale-100 group-hover:translate-y-0 bg-white">
+                <div className="relative z-10 w-[184px] h-[204px] rounded-2xl overflow-hidden border-[3px] border-white shadow-[0_18px_40px_-14px_rgba(7,22,48,0.28)] transition-transform duration-300 ease-in-out scale-150 translate-y-10 group-hover:scale-100 group-hover:translate-y-0 bg-white will-change-transform">
                   <ShowcaseScreen
                     screenId={brandsServed.previewScreenIds[1]}
                     compact
@@ -214,7 +214,7 @@ export function AchievementsSection() {
                 </span>
 
                 {/* Dashed Royal-Blue / Cyan Growth Highlight Rule */}
-                <div className="absolute top-[78px] inset-x-0 z-10 flex flex-col items-end pr-4 transition-transform duration-500 ease-in-out group-hover:-translate-y-8">
+                <div className="absolute top-[78px] inset-x-0 z-10 flex flex-col items-end pr-4 transition-transform duration-500 ease-in-out group-hover:-translate-y-8 will-change-transform">
                   <span className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1665f5] mb-1.5">
                     <span
                       aria-hidden="true"
@@ -230,7 +230,7 @@ export function AchievementsSection() {
                   viewBox="0 0 640 190"
                   preserveAspectRatio="none"
                   aria-hidden="true"
-                  className="absolute bottom-0 left-0 w-[160%] max-w-none h-[175px] translate-x-0 group-hover:-translate-x-[35%] transition-transform duration-500 ease-in-out"
+                  className="absolute bottom-0 left-0 w-[160%] max-w-none h-[175px] translate-x-0 group-hover:-translate-x-[35%] transition-transform duration-500 ease-in-out will-change-transform"
                 >
                   <defs>
                     <linearGradient

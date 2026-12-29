@@ -130,7 +130,7 @@ export function StatementSection() {
     <section
       id="statement"
       aria-label="Engineering philosophy"
-      className="navy-gradient-surface relative overflow-hidden border-y border-[#38bdf8]/15 bg-[#051126] px-5"
+      className="navy-gradient-surface bg-navy-mesh relative overflow-hidden border-y border-[#38bdf8]/15 bg-[#051126] px-5"
     >
       {/* Top-right cyan ambient atmospheric glow */}
       <div
@@ -191,7 +191,7 @@ export function StatementSection() {
                   ease: "easeInOut",
                 }
           }
-          className="pointer-events-none absolute bottom-10 left-[58%] z-20 hidden items-start md:flex"
+          className="pointer-events-none absolute bottom-10 left-[58%] z-20 hidden items-start will-change-transform md:flex"
         >
           <CyanCursorPointerIcon />
           <span className="mt-1.5 whitespace-nowrap rounded-full border border-[#bae6fd]/75 bg-gradient-to-r from-[#f0f9ff] to-[#e0f2fe] px-3.5 py-1.5 text-[11px] font-semibold tracking-tight text-[#071630] shadow-[0_8px_24px_-4px_rgba(20,200,255,0.4)]">

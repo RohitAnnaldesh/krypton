@@ -26,7 +26,7 @@ export function StepsSection() {
   }, []);
 
   return (
-    <section id="steps" className="bg-white px-5 cv-auto">
+    <section id="steps" className="bg-krypton-atmosphere px-5 cv-auto">
       <div className="max-w-[1100px] mx-auto dashed-x-custom">
         {/* Header */}
         <Reveal className="pt-16 pb-12 px-4 text-center">
@@ -69,8 +69,8 @@ export function StepsSection() {
                   })}
               </div>
 
-              {/* Right Column: Interactive Numbered Step Cards */}
-              <div className="flex flex-col gap-3">
+              {/* Right Column: Interactive Numbered Step Cards with subtle desktop progress rail */}
+              <div className="relative flex flex-col gap-3 md:border-l-2 md:border-[#e0eeff] md:pl-5">
                 {PROCESS_STEPS.map((step, index) => {
                   const stepIdx = index as 0 | 1 | 2;
                   const isActive = activeStep === stepIdx;

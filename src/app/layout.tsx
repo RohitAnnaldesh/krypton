@@ -4,6 +4,7 @@ import { BookingProvider } from "@/components/context/BookingContext";
 import { ToastProvider } from "@/components/context/ToastContext";
 import { DeferredOverlays } from "@/components/layout/DeferredOverlays";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { SmoothScrollProvider } from "@/components/motion/SmoothScrollProvider";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_KEYWORDS,
@@ -96,6 +97,7 @@ export default function RootLayout({
         <MotionProvider>
           <ToastProvider>
             <BookingProvider>
+              <SmoothScrollProvider />
               {children}
               <DeferredOverlays />
             </BookingProvider>

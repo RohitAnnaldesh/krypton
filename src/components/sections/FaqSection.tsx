@@ -113,7 +113,7 @@ export function FaqSection() {
   }, []);
 
   return (
-    <section id="faq" className="bg-[#f4f9ff] px-5 scroll-mt-10 cv-auto">
+    <section id="faq" className="bg-[#f4f9ff] bg-sky-wash px-5 scroll-mt-10 cv-auto">
       <div className="max-w-[1100px] mx-auto dashed-x-custom">
         {/* Heading */}
         <Reveal className="pt-16 pb-12 px-4 text-center">

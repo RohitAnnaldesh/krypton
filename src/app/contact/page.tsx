@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { KRYPTON_CONTACT } from "@/data/krypton";
 import { createPageMetadata } from "@/lib/seo";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, ContactPageJsonLd } from "@/components/seo/JsonLd";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppQr } from "@/components/visuals/WhatsAppQr";
@@ -53,6 +53,7 @@ export default function ContactPage() {
           { name: "Contact", item: "/contact" },
         ]}
       />
+      <ContactPageJsonLd />
       <Navbar />
 
       <main className="relative overflow-x-clip bg-gradient-to-b from-[#f4f9ff] via-[#ffffff] to-[#ffffff] pb-20 pt-32 md:pt-36">

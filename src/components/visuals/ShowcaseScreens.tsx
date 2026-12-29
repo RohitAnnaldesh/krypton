@@ -883,14 +883,365 @@ function renderScreenContent(screenId: string, compact: boolean): React.ReactNod
   }
 }
 
+interface CompactScreenConfig {
+  domain: string;
+  dark?: boolean;
+  backdrop: string;
+  screenBg: string;
+  badge: string;
+  badgeCls: string;
+  headline: string;
+  headlineCls: string;
+  metric: string;
+  metricCls: string;
+  cta: string;
+  ctaCls: string;
+}
+
+const COMPACT_SCREENS: Record<string, CompactScreenConfig> = {
+  "fluent-ai-academy": {
+    domain: "ai.fluentacademy.in",
+    backdrop: "bg-gradient-to-br from-[#FFF9DB] via-[#FEF3C7] to-[#E0F2FE]",
+    screenBg: "bg-gradient-to-br from-[#5B21F6] via-[#6D28D9] to-[#4338CA] text-white",
+    badge: "FluentAI · EdTech",
+    badgeCls: "bg-white text-[#5B21F6]",
+    headline: "English made fun and personal with AI",
+    headlineCls: "text-white",
+    metric: "45K+ active learners",
+    metricCls: "border border-white/20 bg-white/15 text-amber-200",
+    cta: "Start Learning",
+    ctaCls: "bg-white text-[#4C1D95]",
+  },
+  "beyond-stays": {
+    domain: "beyondstays.in",
+    backdrop: "bg-gradient-to-br from-[#FEF3E2] via-[#FDE6C4] to-[#FBD5A5]",
+    screenBg: "bg-gradient-to-br from-[#7C2D12] via-[#B45309] to-[#451A03] text-white",
+    badge: "beyond. · Hospitality",
+    badgeCls: "border border-amber-300/30 bg-amber-300/20 text-amber-100",
+    headline: "Family Stays, Crafted Warmly",
+    headlineCls: "text-white",
+    metric: "3.2x direct bookings",
+    metricCls: "border border-white/15 bg-black/30 text-amber-100",
+    cta: "Book Stay",
+    ctaCls: "bg-white text-[#7C2D12]",
+  },
+  "novapay-finserv": {
+    domain: "novapayfinserv.com",
+    dark: true,
+    backdrop: "bg-gradient-to-br from-[#FBE9EC] via-[#F5D6DB] to-[#EED5E7]",
+    screenBg:
+      "bg-[radial-gradient(circle_at_25%_85%,#881337_0%,#1F0A12_52%,#0B0B0F_100%)] text-white",
+    badge: "NOVAPAY · SME Credit",
+    badgeCls: "border border-rose-400/35 bg-rose-500/20 text-rose-200",
+    headline: "Smarter Way of Getting Loans",
+    headlineCls: "text-white",
+    metric: "98.2% Approval · 3.8 min",
+    metricCls: "border border-white/15 bg-white/10 text-emerald-300",
+    cta: "Enquiry Now",
+    ctaCls: "bg-gradient-to-r from-[#E11D48] to-[#FB7185] text-white",
+  },
+  "paypulse-global": {
+    domain: "paypulse.global",
+    dark: true,
+    backdrop: "bg-gradient-to-br from-[#EEF0FF] via-[#E0E4FF] to-[#D6CCFF]",
+    screenBg:
+      "bg-[radial-gradient(circle_at_50%_35%,#5B21B6_0%,#2E1065_48%,#0D0B1A_100%)] text-white",
+    badge: "PayPulse · Fintech",
+    badgeCls: "border border-sky-400/30 bg-sky-400/20 text-sky-200",
+    headline: "Empowering Global Digital Businesses",
+    headlineCls: "text-white",
+    metric: "99.98% uptime",
+    metricCls: "border border-white/15 bg-white/10 text-indigo-100",
+    cta: "Request Demo",
+    ctaCls: "bg-[#6D28D9] text-white",
+  },
+  "atelier-repose": {
+    domain: "atelierrepose.in",
+    backdrop: "bg-gradient-to-br from-[#FDF1EB] via-[#F9DED1] to-[#F5CBB7]",
+    screenBg: "bg-gradient-to-br from-[#431407] via-[#7C2D12] to-[#9A3412] text-white",
+    badge: "ATELIER REPOSE · 100-Night Trial",
+    badgeCls: "bg-[#DC2626] text-white",
+    headline: "Leave your sleep to us. Wake up rested.",
+    headlineCls: "text-white",
+    metric: "+164% conversion lift",
+    metricCls: "border border-white/20 bg-white/15 text-orange-100",
+    cta: "Explore",
+    ctaCls: "bg-[#EA580C] text-white",
+  },
+  "good-homestory": {
+    domain: "goodhomestory.com",
+    backdrop: "bg-gradient-to-br from-[#F4EFEA] via-[#EAE0D5] to-[#DFD3C3]",
+    screenBg: "bg-gradient-to-br from-[#F5EFE6] via-[#E8DFCA] to-[#D4C5B0] text-[#292524]",
+    badge: "Good Homestory · Interiors",
+    badgeCls: "border border-[#78350F]/20 bg-[#78350F]/10 text-[#78350F]",
+    headline: "Every space is a story worth getting right",
+    headlineCls: "text-[#292524]",
+    metric: "2.4x lead velocity",
+    metricCls: "border border-[#78350F]/15 bg-white/80 text-[#57534E]",
+    cta: "Book Studio",
+    ctaCls: "bg-[#B45309] text-white",
+  },
+  "senquire-ai": {
+    domain: "senquire.ai",
+    backdrop: "bg-gradient-to-br from-[#E8F3FF] via-[#D3E6FF] to-[#C2DCFF]",
+    screenBg: "bg-gradient-to-br from-[#F8FAFC] via-[#EFF6FF] to-[#DBEAFE] text-[#151619]",
+    badge: "Senquire Copilot · AI & Data",
+    badgeCls: "border border-[#0067F4]/20 bg-[#0067F4]/10 text-[#0067F4]",
+    headline: "Enterprise docs into instant grounded answers",
+    headlineCls: "text-[#0F172A]",
+    metric: "98.4% Grounded · 68% faster",
+    metricCls: "bg-emerald-100 text-emerald-800",
+    cta: "RAG Copilot",
+    ctaCls: "bg-[#0067F4] text-white",
+  },
+  "fleet-enable": {
+    domain: "fleetenable.io",
+    dark: true,
+    backdrop: "bg-gradient-to-br from-[#ECFDF5] via-[#D1FAE5] to-[#A7F3D0]",
+    screenBg: "bg-gradient-to-br from-[#0B131E] via-[#0F1E2E] to-[#064E3B] text-white",
+    badge: "FleetEnable · 142 Active",
+    badgeCls: "border border-emerald-400/30 bg-emerald-500/20 text-emerald-300",
+    headline: "Autonomous dispatch for modern carriers",
+    headlineCls: "text-white",
+    metric: "1.2M+ shipments · 99.4% On-Time",
+    metricCls: "border border-white/15 bg-white/10 text-sky-300",
+    cta: "24ms Live",
+    ctaCls: "bg-emerald-500 text-[#052E16]",
+  },
+  "paneluxe-studio": {
+    domain: "paneluxe.co",
+    backdrop: "bg-gradient-to-br from-[#F1F5F9] via-[#E2E8F0] to-[#CBD5E1]",
+    screenBg: "bg-gradient-to-br from-[#F8FAFC] via-[#EEF2F6] to-[#E2E8F0] text-slate-900",
+    badge: "PANELUXE · Industrial",
+    badgeCls: "border border-slate-900/15 bg-slate-900/10 text-slate-700",
+    headline: "Precision architectural surfaces at scale",
+    headlineCls: "text-slate-900",
+    metric: "40+ global showrooms",
+    metricCls: "border border-slate-200 bg-white text-slate-700",
+    cta: "Download CAD",
+    ctaCls: "bg-[#151619] text-white",
+  },
+  "conquer-health": {
+    domain: "conquerhealth.app",
+    backdrop: "bg-gradient-to-br from-[#E6F7F2] via-[#CCF0E4] to-[#B4E8D7]",
+    screenBg: "bg-gradient-to-br from-[#0F766E] via-[#0D5C54] to-[#064E3B] text-white",
+    badge: "Conquer Health · iOS & Android",
+    badgeCls: "border border-white/20 bg-white/15 text-emerald-100",
+    headline: "Preventive care built around your week",
+    headlineCls: "text-white",
+    metric: "92% Weekly Readiness",
+    metricCls: "border border-emerald-400/25 bg-[#042F2E] text-emerald-300",
+    cta: "HealthTech",
+    ctaCls: "bg-emerald-400 text-[#042F2E]",
+  },
+  "wishon-jobs": {
+    domain: "wishon.jobs",
+    backdrop: "bg-gradient-to-br from-[#EEF2FF] via-[#E0E7FF] to-[#C7D2FE]",
+    screenBg: "bg-gradient-to-br from-white via-[#F8FAFC] to-[#EEF2FF] text-[#151619]",
+    badge: "Wishon Talent · HR Tech",
+    badgeCls: "border border-blue-200 bg-blue-50 text-[#1D4ED8]",
+    headline: "Verified engineering teams matched in 48h",
+    headlineCls: "text-[#0F172A]",
+    metric: "98% Match · 12K+ vetted",
+    metricCls: "bg-emerald-100 text-emerald-800",
+    cta: "48h Match",
+    ctaCls: "bg-[#0067F4] text-white",
+  },
+  "mach-cloud": {
+    domain: "machcloud.dev",
+    dark: true,
+    backdrop: "bg-gradient-to-br from-[#EBF0F7] via-[#D9E2EF] to-[#C6D4E7]",
+    screenBg: "bg-gradient-to-br from-[#0D1117] via-[#0F172A] to-[#082F49] text-white",
+    badge: "mach.dev · Developer Tools",
+    badgeCls: "border border-sky-400/30 bg-sky-500/20 text-sky-300",
+    headline: "Edge deployments at zero cold-start",
+    headlineCls: "font-mono text-white",
+    metric: "28ms p95 · 1.4s build",
+    metricCls: "border border-emerald-400/25 bg-emerald-500/20 text-emerald-300",
+    cta: "Edge Live",
+    ctaCls: "bg-gradient-to-r from-[#0067F4] to-[#38BDF8] text-white",
+  },
+  "beyond-clan": {
+    domain: "beyondclan.com",
+    dark: true,
+    backdrop: "bg-gradient-to-br from-[#FAF3E8] via-[#F2E2C9] to-[#E6CEAA]",
+    screenBg:
+      "bg-[radial-gradient(circle_at_65%_25%,#78350F_0%,#1C1917_58%,#09090B_100%)] text-white",
+    badge: "BEYOND CLAN · Events",
+    badgeCls: "border border-amber-300/40 bg-amber-400/10 text-amber-200",
+    headline: "Luxury Elegance, Flawlessly Executed",
+    headlineCls: "text-white",
+    metric: "180+ flagship events",
+    metricCls: "border border-white/15 bg-white/10 text-amber-100",
+    cta: "Start Talk",
+    ctaCls: "bg-amber-400 text-black",
+  },
+  "isaka-group": {
+    domain: "isakagroup.com",
+    backdrop: "bg-gradient-to-br from-[#EFF3F8] via-[#DFEAFA] to-[#CFDFF8]",
+    screenBg: "bg-gradient-to-br from-[#F8FAFC] via-[#EFF6FF] to-[#E2E8F0] text-[#0F172A]",
+    badge: "Isaka Group · Conglomerate",
+    badgeCls: "bg-[#0F172A] text-white",
+    headline: "A world of opportunity, brought closer.",
+    headlineCls: "text-[#0F172A]",
+    metric: "14 portfolio ventures",
+    metricCls: "border border-amber-200 bg-amber-100 text-amber-900",
+    cta: "Investor Hub",
+    ctaCls: "bg-[#1E293B] text-white",
+  },
+  "vault-protocol": {
+    domain: "vaultx.network",
+    dark: true,
+    backdrop: "bg-gradient-to-br from-[#ECEBFF] via-[#DCD8FF] to-[#C8C2FF]",
+    screenBg: "bg-gradient-to-br from-[#0E0C24] via-[#1E1B4B] to-[#312E81] text-white",
+    badge: "VaultX MPC · Web3 Security",
+    badgeCls: "border border-indigo-400/30 bg-indigo-500/25 text-indigo-200",
+    headline: "Institutional custody without single points",
+    headlineCls: "text-white",
+    metric: "$420M+ secured",
+    metricCls: "border border-emerald-400/25 bg-emerald-500/20 text-emerald-300",
+    cta: "3/5 Signed",
+    ctaCls: "bg-indigo-500 text-white",
+  },
+  "caindil-brand": {
+    domain: "caindil.design",
+    backdrop: "bg-gradient-to-br from-[#F5F5F7] via-[#E5E7EB] to-[#D1D5DB]",
+    screenBg: "bg-gradient-to-br from-white via-[#F8FAFC] to-[#EFF6FF] text-[#151619]",
+    badge: "Caindil · Brand Identity",
+    badgeCls: "bg-[#151619] text-white",
+    headline: "Typography, grid, and unmistakable marks",
+    headlineCls: "text-[#151619]",
+    metric: "Full Brand System",
+    metricCls: "border border-slate-200 bg-slate-100 text-slate-700",
+    cta: "Grid 8px",
+    ctaCls: "bg-[#0067F4] text-white",
+  },
+  "kinetix-mvp": {
+    domain: "kinetix.build",
+    backdrop: "bg-gradient-to-br from-[#E8F2FF] via-[#D5E8FF] to-[#BFD9FF]",
+    screenBg: "bg-gradient-to-br from-[#1E1B4B] via-[#312E81] to-[#1D4ED8] text-white",
+    badge: "Kinetix · 14-Day MVP",
+    badgeCls: "border border-white/20 bg-white/15 text-amber-300",
+    headline: "Figma wireframe to live SaaS in 14 days",
+    headlineCls: "text-white",
+    metric: "$18.4K MRR ↑",
+    metricCls: "border border-emerald-400/25 bg-emerald-500/20 text-emerald-300",
+    cta: "Stripe Ready",
+    ctaCls: "bg-white text-[#1E1B4B]",
+  },
+  "aurora-growth": {
+    domain: "auroraorganic.in",
+    backdrop: "bg-gradient-to-br from-[#EDFDF3] via-[#D3F9E2] to-[#B7F2CF]",
+    screenBg: "bg-gradient-to-br from-white via-[#F0FDF4] to-[#DCFCE7] text-[#151619]",
+    badge: "Aurora Growth · SEO & CRO",
+    badgeCls: "bg-[#15803D] text-white",
+    headline: "Technical SEO & funnels that compound",
+    headlineCls: "text-[#052E16]",
+    metric: "+310% Organic",
+    metricCls: "border border-emerald-200 bg-emerald-100 text-emerald-800",
+    cta: "99 Lighthouse",
+    ctaCls: "bg-[#16A34A] text-white",
+  },
+};
+
+function renderCompactScreen(screenId: string): React.ReactNode {
+  const card = COMPACT_SCREENS[screenId] ?? COMPACT_SCREENS["aurora-growth"];
+  return (
+    <div
+      className={cn(
+        "flex h-full w-full items-center justify-center p-2 @[260px]:p-3 @[400px]:p-4",
+        card.backdrop
+      )}
+    >
+      <div
+        className={cn(
+          "flex h-full w-full flex-col overflow-hidden rounded-[12px] border shadow-[0_14px_34px_-12px_rgba(15,23,42,0.28)]",
+          card.dark
+            ? "border-white/15 bg-[#0e1015] text-white"
+            : "border-black/10 bg-white text-[#151619]"
+        )}
+      >
+        <div
+          className={cn(
+            "relative flex h-4 shrink-0 items-center justify-center border-b px-2 @[260px]:h-5 @[400px]:h-6",
+            card.dark ? "border-white/10 bg-[#181a22]" : "border-black/5 bg-[#f7f8fa]"
+          )}
+        >
+          <span
+            aria-hidden="true"
+            className="absolute left-2 h-1.5 w-1.5 rounded-full bg-[#ff5f57] shadow-[8px_0_0_#febc2e,16px_0_0_#28c840] @[400px]:left-2.5 @[400px]:h-2 @[400px]:w-2 @[400px]:shadow-[11px_0_0_#febc2e,22px_0_0_#28c840]"
+          />
+          <span
+            className={cn(
+              "max-w-[58%] truncate rounded-full px-2 py-0.5 text-[6.5px] font-medium tracking-tight @[260px]:text-[8px] @[400px]:text-[9.5px]",
+              card.dark ? "bg-white/10 text-white/75" : "bg-black/[0.04] text-[#50576b]"
+            )}
+          >
+            {card.domain}
+          </span>
+        </div>
+
+        <div
+          className={cn(
+            "flex flex-1 flex-col justify-between overflow-hidden p-2.5 @[260px]:p-3.5 @[400px]:p-5",
+            card.screenBg
+          )}
+        >
+          <span
+            className={cn(
+              "self-start rounded-full px-2 py-0.5 text-[6.5px] font-bold tracking-wide @[260px]:px-2.5 @[260px]:text-[8px] @[400px]:text-[9.5px]",
+              card.badgeCls
+            )}
+          >
+            {card.badge}
+          </span>
+          <p
+            className={cn(
+              "my-auto line-clamp-2 font-display text-[10px] font-bold leading-[1.15] tracking-tight @[260px]:text-[15px] @[400px]:text-[20px]",
+              card.headlineCls
+            )}
+          >
+            {card.headline}
+          </p>
+          <div className="flex items-center justify-between gap-1.5">
+            <span
+              className={cn(
+                "inline-flex truncate rounded-full px-2 py-0.5 text-[6.5px] font-semibold @[260px]:px-2.5 @[260px]:py-1 @[260px]:text-[8px] @[400px]:text-[9.5px]",
+                card.metricCls
+              )}
+            >
+              {card.metric}
+            </span>
+            <span
+              className={cn(
+                "hidden shrink-0 rounded-full px-2 py-0.5 text-[6.5px] font-semibold @[220px]:inline-flex @[260px]:px-2.5 @[260px]:py-1 @[260px]:text-[8px] @[400px]:text-[9.5px]",
+                card.ctaCls
+              )}
+            >
+              {card.cta}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function ShowcaseScreen({
   screenId,
   compact = false,
   className,
 }: ShowcaseScreenProps) {
+  if (compact) {
+    return (
+      <div className={cn("@container h-full w-full overflow-hidden select-none", className)}>
+        {renderCompactScreen(screenId)}
+      </div>
+    );
+  }
   return (
     <div className={cn("h-full w-full overflow-hidden select-none", className)}>
-      {renderScreenContent(screenId, compact)}
+      {renderScreenContent(screenId, false)}
     </div>
   );
 }

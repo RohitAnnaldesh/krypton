@@ -17,7 +17,7 @@ export function OurWorksSection() {
   return (
     <section
       id="our-works"
-      className="bg-white px-5 scroll-mt-10 cv-auto"
+      className="bg-white bg-krypton-atmosphere px-5 scroll-mt-10 cv-auto"
     >
       <div className="max-w-[1100px] mx-auto dashed-x-custom">
         {/* Heading */}
@@ -68,12 +68,12 @@ export function OurWorksSection() {
                     </div>
 
                     {/* Oversized Browser Mockup */}
-                    <div className="absolute left-[7%] top-[16%] w-[112%] aspect-[16/10] rounded-[18px] overflow-hidden shadow-[0_28px_50px_-20px_rgba(7,22,48,0.36)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.02]">
+                    <div className="absolute left-[7%] top-[16%] w-[112%] aspect-[16/10] rounded-[18px] overflow-hidden shadow-[0_28px_50px_-20px_rgba(7,22,48,0.36)] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.02] will-change-transform">
                       <ShowcaseScreen screenId={work.screenId} />
                     </div>
 
                     {/* Floating Inset Detail Card + Deep-Navy Sparkle Caption Pill */}
-                    <div className="absolute bottom-[19%] right-[6%] z-10 w-[58%] flex flex-col items-center transition-transform duration-500 ease-out group-hover:-translate-y-2.5">
+                    <div className="absolute bottom-[19%] right-[6%] z-10 w-[58%] flex flex-col items-center transition-transform duration-500 ease-out group-hover:-translate-y-2.5 will-change-transform">
                       <div className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#071630] text-white px-3 py-1 text-[10.5px] sm:text-[11px] font-medium border border-[#38bdf8]/25 shadow-md whitespace-nowrap">
                         <Sparkles
                           className="h-3 w-3 text-[#38bdf8] shrink-0"

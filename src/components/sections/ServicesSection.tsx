@@ -42,7 +42,7 @@ export function ServicesSection() {
   return (
     <section
       id="services"
-      className="bg-[#f4f9ff] px-5 scroll-mt-10 cv-auto"
+      className="bg-[#f4f9ff] bg-sky-wash px-5 scroll-mt-10 cv-auto"
     >
       <div className="max-w-[1100px] mx-auto dashed-x-custom">
         {/* Section Heading */}
@@ -146,12 +146,17 @@ export function ServicesSection() {
             </div>
 
             {/* Right 7 Cols: Tall Live Showcase Stage */}
-            <div className="col-span-7 flex">
+            <div className="col-span-7 relative flex">
+              {/* Luminous sky-blue ambient sheen behind Live Showcase Stage */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-[42px] bg-[radial-gradient(ellipse_75%_65%_at_55%_45%,rgba(20,200,255,0.16),rgba(22,101,245,0.08)_50%,transparent_75%)] blur-2xl"
+              />
               <div
                 role="tabpanel"
                 id={`service-panel-${active.slug}`}
                 aria-labelledby={`service-tab-${active.slug}`}
-                className="flex w-full flex-col justify-between rounded-[32px] border border-[#d6e6fa] bg-white p-6 card-shadow overflow-hidden"
+                className="relative z-10 flex w-full flex-col justify-between rounded-[32px] border border-[#d6e6fa] bg-white p-6 card-shadow overflow-hidden"
               >
                 <AnimatePresence mode="wait">
                   <m.div
@@ -174,6 +179,7 @@ export function ServicesSection() {
 
                       <Link
                         href={`/services/${active.slug}`}
+                        prefetch={false}
                         className="inline-flex items-center gap-1 text-[12.5px] font-semibold text-[#1665f5] transition-colors hover:text-[#071630]"
                       >
                         <span>View full page</span>
@@ -278,6 +284,7 @@ export function ServicesSection() {
 
                       <Link
                         href={`/services/${active.slug}`}
+                        prefetch={false}
                         className="inline-flex items-center gap-1.5 rounded-full border border-[#cfe3ff] bg-white px-4 py-2.5 text-[13.5px] font-semibold text-[#071630] transition-colors hover:border-[#93c5fd] hover:bg-[#eaf3ff]"
                       >
                         <span>Explore Service</span>
@@ -375,6 +382,7 @@ export function ServicesSection() {
                     </button>
                     <Link
                       href={`/services/${active.slug}`}
+                      prefetch={false}
                       className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1 rounded-full border border-[#cfe3ff] bg-white px-4 py-2.5 text-[13px] font-semibold text-[#071630] active:scale-[0.98] transition-transform"
                     >
                       <span>View Details</span>

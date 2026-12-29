@@ -244,10 +244,11 @@ export function JoinUsSection() {
   return (
     <section
       id="join-us"
-      className="bg-[#ffffff] px-4 sm:px-6 py-10 sm:py-14 lg:p-14 cv-auto"
+      className="bg-[#ffffff] bg-krypton-atmosphere px-4 sm:px-6 py-10 sm:py-14 lg:p-14 cv-auto"
     >
       <Reveal y={60} duration={0.6}>
-        <div className="bg-[#071630] navy-gradient-surface rounded-[36px] max-w-[1280px] mx-auto p-6 sm:p-10 lg:p-14 text-white border border-[#1e4280]/60 cta-shadow relative overflow-hidden flex flex-col justify-between gap-10">
+        <div className="bg-[#071630] navy-gradient-surface bg-navy-mesh rounded-[36px] max-w-[1280px] mx-auto p-6 sm:p-10 lg:p-14 text-white border border-[#1e4280]/60 cta-shadow relative overflow-hidden flex flex-col justify-between gap-10">
+
           {/* Ambient Top-Center Sky-Cyan Radial Glow */}
           <div
             aria-hidden="true"

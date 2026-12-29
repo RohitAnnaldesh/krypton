@@ -1449,3 +1449,63 @@ export const BUDGET_OPTIONS: string[] = [
   "$10,000 - $30,000",
   "$30,000+",
 ];
+
+export interface GitHubPlaygroundItem {
+  id: string;
+  title: string;
+  domain: string;
+  category: string;
+  tagline: string;
+  description: string;
+  githubUrl: string;
+  liveUrl?: string;
+  thumbnailSrc?: string;
+  codePreview?: string[];
+  techStack: string[];
+}
+
+export const GITHUB_PLAYGROUND_ITEMS: GitHubPlaygroundItem[] = [
+  {
+    id: "krypton",
+    title: "KRYPTON Studio",
+    domain: "krypton-eight-eta.vercel.app",
+    category: "NEXT.JS / DESIGN SYSTEM",
+    tagline: "Digital technology & web engineering studio platform",
+    description:
+      "Full-stack Next.js 15 studio website with custom White, Light Blue & Deep Midnight Navy design system, Lenis smooth scroll, 3D interactive playground, and scannable WhatsApp contact.",
+    githubUrl: "https://github.com/RohitAnnaldesh/krypton",
+    liveUrl: "https://krypton-eight-eta.vercel.app",
+    thumbnailSrc: "/projects/krypton.png",
+    techStack: ["Next.js 15", "TypeScript", "Tailwind v4", "Motion", "Lenis"],
+  },
+  {
+    id: "study-timer",
+    title: "Study Timer",
+    domain: "github.com/RohitAnnaldesh/study-timer",
+    category: "PRODUCTIVITY WEB APP",
+    tagline: "Focus & distraction-free study timer interface",
+    description:
+      "Lightweight web application designed to help students and builders eliminate distractions and stay locked into deep-work study sessions.",
+    githubUrl: "https://github.com/RohitAnnaldesh/study-timer",
+    thumbnailSrc: "/projects/study-timer.png",
+    techStack: ["HTML5", "CSS3", "Responsive UI"],
+  },
+  {
+    id: "demo-",
+    title: "Demo CLI (userinput.py)",
+    domain: "github.com/RohitAnnaldesh/demo-",
+    category: "PYTHON / CLI",
+    tagline: "Interactive Python user-input & terminal scripting project",
+    description:
+      "Clean Python CLI exploration project demonstrating interactive terminal input handling and foundational scripting workflows.",
+    githubUrl: "https://github.com/RohitAnnaldesh/demo-",
+    codePreview: [
+      "$ python3 userinput.py",
+      "Enter your name: Rohit",
+      "Welcome to KRYPTON CLI!",
+      "Status: Ready for input...",
+    ],
+    techStack: ["Python 3", "CLI", "Terminal"],
+  },
+];
+

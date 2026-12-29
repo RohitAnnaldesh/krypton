@@ -9,11 +9,11 @@ import { useToast } from "@/components/context/ToastContext";
 import { KRYPTON_CONTACT } from "@/data/krypton";
 
 const COMPANY_LINKS = [
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/#services", prefetch: false },
   { label: "Our Work", href: "/playground" },
-  { label: "Achievements", href: "/#achievements" },
-  { label: "FAQs", href: "/#faq" },
-  { label: "Brand", href: "/brand" },
+  { label: "Achievements", href: "/#achievements", prefetch: false },
+  { label: "FAQs", href: "/#faq", prefetch: false },
+  { label: "Brand", href: "/brand", prefetch: false },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -70,7 +70,7 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#d6e6fa] bg-[#f4f9ff] px-4 pb-12 pt-16 text-[#42597a] sm:px-8">
+    <footer className="relative overflow-hidden border-t border-[#d6e6fa] bg-[#f4f9ff] bg-sky-wash px-4 pb-12 pt-16 text-[#42597a] sm:px-8">
       {/* Giant Faint Background KRYPTON Watermark */}
       <div
         aria-hidden="true"
@@ -115,6 +115,7 @@ export function Footer() {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={"prefetch" in item ? item.prefetch : undefined}
                       className="transition-colors duration-200 hover:text-[#1665f5]"
                     >
                       {item.label}
@@ -210,12 +211,14 @@ export function Footer() {
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
             <Link
               href="/legal/privacy-policy"
+              prefetch={false}
               className="transition-colors hover:text-[#071630]"
             >
               Privacy Policy
             </Link>
             <Link
               href="/legal/terms-of-service"
+              prefetch={false}
               className="transition-colors hover:text-[#071630]"
             >
               Terms of Service
@@ -229,6 +232,7 @@ export function Footer() {
             </button>
             <Link
               href="/v1-backup"
+              prefetch={false}
               className="font-medium text-[#1665f5] transition-colors hover:text-[#071630]"
             >
               Saved Backup (v1)

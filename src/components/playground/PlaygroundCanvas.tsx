@@ -14,13 +14,11 @@ import {
   X,
 } from "lucide-react";
 import {
-  FEATURED_WORKS,
+  GITHUB_PLAYGROUND_ITEMS,
   KRYPTON_CONTACT,
-  SHOWCASE_ITEMS,
-  type ShowcaseItem,
+  type GitHubPlaygroundItem,
 } from "@/data/krypton";
 import { KryptonLogo } from "@/components/brand/KryptonLogo";
-import { ShowcaseScreen } from "@/components/visuals/ShowcaseScreens";
 import { useBooking } from "@/components/context/BookingContext";
 
 interface GridConfig {
@@ -33,7 +31,61 @@ interface GridConfig {
   isFast2D: boolean;
 }
 
-const FEATURED_SLUG_SET = new Set(FEATURED_WORKS.map((w) => w.slug));
+function GitHubTileVisual({ item }: { item: GitHubPlaygroundItem }) {
+  if (item.thumbnailSrc) {
+    return (
+      <div className="flex h-full w-full flex-col overflow-hidden bg-white">
+        <div className="flex h-6 shrink-0 items-center gap-1.5 border-b border-[#e2ecfa] bg-[#f4f9ff] px-3">
+          <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+          <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+          <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+          <span className="ml-2 truncate font-mono text-[10px] text-[#647b9c]">
+            {item.domain}
+          </span>
+        </div>
+        <div className="relative flex-1 overflow-hidden bg-[#f4f9ff]">
+          <img
+            src={item.thumbnailSrc}
+            alt={`${item.title} front page preview`}
+            loading="eager"
+            decoding="async"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-full w-full flex-col overflow-hidden bg-[#071630] text-white">
+      <div className="flex h-6 shrink-0 items-center gap-1.5 border-b border-white/10 bg-[#050f22] px-3">
+        <span className="h-2 w-2 rounded-full bg-[#ff5f57]" />
+        <span className="h-2 w-2 rounded-full bg-[#febc2e]" />
+        <span className="h-2 w-2 rounded-full bg-[#28c840]" />
+        <span className="ml-2 truncate font-mono text-[10px] text-[#7dd3fc]">
+          {item.domain}
+        </span>
+      </div>
+      <div className="flex flex-1 flex-col justify-between p-4 sm:p-5">
+        <div>
+          <span className="inline-block rounded-full border border-[#38bdf8]/30 bg-[#1665f5]/20 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[#7dd3fc]">
+            {item.category}
+          </span>
+          <p className="mt-2.5 font-display text-lg font-bold tracking-tight text-white">
+            {item.title}
+          </p>
+        </div>
+        <div className="rounded-xl border border-white/10 bg-[#040d1d] p-3 font-mono text-[11px] leading-relaxed text-[#a5c8f5]">
+          {(item.codePreview ?? []).map((line, i) => (
+            <div key={i} className={i === 0 ? "text-[#38bdf8]" : ""}>
+              {line}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
 
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value));
@@ -71,7 +123,7 @@ export function PlaygroundCanvas() {
   const containerRef = React.useRef<HTMLDivElement | null>(null);
   const tileRefs = React.useRef<(HTMLButtonElement | null)[]>([]);
 
-  const [selectedItem, setSelectedItem] = React.useState<ShowcaseItem | null>(null);
+  const [selectedItem, setSelectedItem] = React.useState<GitHubPlaygroundItem | null>(null);
   const [isDraggingUI, setIsDraggingUI] = React.useState(false);
   const [config, setConfig] = React.useState<GridConfig>({
     cols: 6,
@@ -99,18 +151,17 @@ export function PlaygroundCanvas() {
     initialized: false,
   });
 
-  // Build deterministic tile list covering the full wrapped grid without adjacent duplicates
+  // Build deterministic tile list covering the full wrapped grid
   const tiles = React.useMemo(() => {
-    const list: { key: string; col: number; row: number; item: ShowcaseItem }[] = [];
-    const stride = config.cols === 6 ? 5 : 4;
+    const list: { key: string; col: number; row: number; item: GitHubPlaygroundItem }[] = [];
     for (let row = 0; row < config.rows; row++) {
       for (let col = 0; col < config.cols; col++) {
-        const idx = (row * stride + col) % SHOWCASE_ITEMS.length;
+        const idx = (row + col) % GITHUB_PLAYGROUND_ITEMS.length;
         list.push({
           key: `${row}-${col}-${config.cols}`,
           col,
           row,
-          item: SHOWCASE_ITEMS[idx],
+          item: GITHUB_PLAYGROUND_ITEMS[idx],
         });
       }
     }
@@ -311,14 +362,10 @@ export function PlaygroundCanvas() {
     }
   };
 
-  const handleTileClick = (item: ShowcaseItem) => {
+  const handleTileClick = (item: GitHubPlaygroundItem) => {
     if (physicsRef.current.dragDistance > 8) return;
     setSelectedItem(item);
   };
-
-  const hasCaseStudy = selectedItem
-    ? FEATURED_SLUG_SET.has(selectedItem.slug)
-    : false;
 
   return (
     <>
@@ -360,7 +407,7 @@ export function PlaygroundCanvas() {
             className="group absolute left-0 top-0 rounded-[28px] bg-white p-2 text-left shadow-[0_14px_38px_-14px_rgba(7,22,48,0.16),0_1px_3px_rgba(7,22,48,0.05)] ring-1 ring-[#d6e6fa] transition-shadow duration-200 hover:shadow-[0_24px_54px_-16px_rgba(22,101,245,0.24)] focus-visible:outline-2 focus-visible:outline-[#1665f5]"
           >
             <div className="relative h-full w-full overflow-hidden rounded-[21px] bg-[#f4f9ff]">
-              <ShowcaseScreen screenId={tile.item.id} compact={config.tileW < 340} />
+              <GitHubTileVisual item={tile.item} />
 
               {/* Crisp Hover Overlay Chip */}
               <div className="pointer-events-none absolute inset-x-3 bottom-3 flex items-center justify-between gap-2 rounded-2xl border border-[#cfe3ff]/80 bg-white/95 px-3.5 py-2.5 opacity-0 shadow-md backdrop-blur-md transition-all duration-200 translate-y-1.5 group-hover:translate-y-0 group-hover:opacity-100">
@@ -369,7 +416,7 @@ export function PlaygroundCanvas() {
                     {tile.item.title}
                   </p>
                   <p className="truncate text-[11px] font-medium text-[#42597a]">
-                    {tile.item.category} · {tile.item.metrics}
+                    {tile.item.category} · {tile.item.techStack.slice(0, 2).join(" · ")}
                   </p>
                 </div>
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#071630] text-white">
@@ -447,7 +494,7 @@ export function PlaygroundCanvas() {
 
               {/* Preview Stage */}
               <div className="aspect-[16/10] w-full overflow-hidden rounded-[22px] bg-[#f4f9ff] ring-1 ring-[#d6e6fa]">
-                <ShowcaseScreen screenId={selectedItem.id} />
+                <GitHubTileVisual item={selectedItem} />
               </div>
 
               {/* Project Details */}
@@ -457,12 +504,14 @@ export function PlaygroundCanvas() {
                     <Sparkles className="h-3 w-3" aria-hidden="true" />
                     {selectedItem.category}
                   </span>
-                  <span className="rounded-full border border-[#d6e6fa] bg-[#f4f9ff] px-3 py-1 text-xs font-medium text-[#071630]">
-                    {selectedItem.metrics}
-                  </span>
-                  <span className="font-mono text-xs text-[#647b9c]">
-                    {selectedItem.domain}
-                  </span>
+                  {selectedItem.techStack.slice(0, 3).map((tech) => (
+                    <span
+                      key={tech}
+                      className="rounded-full border border-[#d6e6fa] bg-[#f4f9ff] px-3 py-1 text-xs font-medium text-[#071630]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
 
                 <h2
@@ -472,7 +521,7 @@ export function PlaygroundCanvas() {
                   {selectedItem.title}
                 </h2>
                 <p className="mt-1 text-sm font-medium text-[#1665f5]">
-                  {selectedItem.highlight} — {selectedItem.tagline}
+                  {selectedItem.tagline}
                 </p>
                 <p className="mt-3 text-[15px] leading-relaxed text-[#42597a]">
                   {selectedItem.description}
@@ -480,6 +529,28 @@ export function PlaygroundCanvas() {
 
                 {/* Modal Action Row */}
                 <div className="mt-6 flex flex-wrap items-center gap-3">
+                  <a
+                    href={selectedItem.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#071630] px-5 py-3 text-sm font-medium text-white button-shadow transition-colors hover:bg-[#0f2b5c]"
+                  >
+                    <span>View on GitHub</span>
+                    <ExternalLink className="h-3.5 w-3.5 text-[#38bdf8]" aria-hidden="true" />
+                  </a>
+
+                  {selectedItem.liveUrl && (
+                    <a
+                      href={selectedItem.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-full border border-[#cfe3ff] bg-white px-5 py-3 text-sm font-medium text-[#071630] transition-colors hover:border-[#1665f5] hover:text-[#1665f5]"
+                    >
+                      <span>Visit Live Site</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  )}
+
                   <button
                     type="button"
                     onClick={() => {
@@ -490,33 +561,11 @@ export function PlaygroundCanvas() {
                         service: category,
                       });
                     }}
-                    className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#071630] px-5 py-3 text-sm font-medium text-white button-shadow transition-colors hover:bg-[#0f2b5c]"
+                    className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[#cfe3ff] bg-[#f4f9ff] px-5 py-3 text-sm font-semibold text-[#071630] transition-colors hover:border-[#9ec5fe] hover:bg-[#e6f1ff]"
                   >
-                    <Calendar className="h-4 w-4 text-[#38bdf8]" aria-hidden="true" />
+                    <Calendar className="h-4 w-4 text-[#1665f5]" aria-hidden="true" />
                     <span>Book a 30-Min call</span>
                   </button>
-
-                  {hasCaseStudy && (
-                    <Link
-                      href={`/projects/${selectedItem.slug}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-[#cfe3ff] bg-white px-5 py-3 text-sm font-medium text-[#071630] transition-colors hover:border-[#1665f5] hover:text-[#1665f5]"
-                    >
-                      <span>View Case Study</span>
-                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  )}
-
-                  <a
-                    href={KRYPTON_CONTACT.getWhatsAppUrl(
-                      `Hi KRYPTON, I saw ${selectedItem.title} in your Playground and would love to build something similar.`
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#cfe3ff] bg-[#f4f9ff] px-5 py-3 text-sm font-semibold text-[#071630] transition-colors hover:border-[#9ec5fe] hover:bg-[#e6f1ff]"
-                  >
-                    <MessageCircle className="h-4 w-4 text-[#16a34a]" aria-hidden="true" />
-                    <span>WhatsApp</span>
-                  </a>
                 </div>
               </div>
             </m.div>

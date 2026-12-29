@@ -330,7 +330,7 @@ const HOMEPAGE_SHOWCASE_ITEMS = SHOWCASE_ITEMS.slice(0, 6);
 
 export function WorkShowcaseMarquee() {
   return (
-    <div className="bg-white">
+    <div className="bg-gradient-to-b from-white via-[#f7fbff] to-white">
       {/* Section 2: Full-bleed Selected Work Showcase Marquee */}
       <section aria-label="Selected work" className="relative py-4 md:py-7">
         {/* Soft gallery white edge fades on desktop */}
@@ -353,7 +353,7 @@ export function WorkShowcaseMarquee() {
           }
         >
           {/* Track 1 */}
-          <div className="animate-marquee flex shrink-0 items-center gap-[var(--gap)] group-hover:[animation-play-state:paused]">
+          <div className="animate-marquee flex shrink-0 items-center gap-[var(--gap)] will-change-transform group-hover:[animation-play-state:paused]">
             {HOMEPAGE_SHOWCASE_ITEMS.map((item) => (
               <Link
                 key={`t1-${item.id}`}
@@ -376,7 +376,7 @@ export function WorkShowcaseMarquee() {
           {/* Track 2 (seamless loop clone) */}
           <div
             aria-hidden="true"
-            className="animate-marquee flex shrink-0 items-center gap-[var(--gap)] group-hover:[animation-play-state:paused]"
+            className="animate-marquee flex shrink-0 items-center gap-[var(--gap)] will-change-transform group-hover:[animation-play-state:paused]"
           >
             {HOMEPAGE_SHOWCASE_ITEMS.map((item) => (
               <Link
@@ -449,7 +449,7 @@ export function WorkShowcaseMarquee() {
           }
         >
           {/* Logo Track 1 */}
-          <div className="animate-marquee flex shrink-0 items-center gap-[var(--gap)]">
+          <div className="animate-marquee flex shrink-0 items-center gap-[var(--gap)] will-change-transform">
             {BRAND_LOGOS.map((logo) => (
               <BrandLogoTile key={`b1-${logo.id}`} logo={logo} />
             ))}
@@ -458,7 +458,7 @@ export function WorkShowcaseMarquee() {
           {/* Logo Track 2 */}
           <div
             aria-hidden="true"
-            className="animate-marquee flex shrink-0 items-center gap-[var(--gap)]"
+            className="animate-marquee flex shrink-0 items-center gap-[var(--gap)] will-change-transform"
           >
             {BRAND_LOGOS.map((logo) => (
               <BrandLogoTile key={`b2-${logo.id}`} logo={logo} />

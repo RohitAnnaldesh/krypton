@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { FEATURED_WORKS } from "@/data/krypton";
 import { SITE_URL, createPageMetadata } from "@/lib/seo";
-import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
+import { BreadcrumbJsonLd, CaseStudyJsonLd } from "@/components/seo/JsonLd";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { ShowcaseScreen } from "@/components/visuals/ShowcaseScreens";
@@ -85,6 +85,12 @@ export default async function ProjectCaseStudyPage({
           { name: "Our Work", item: "/playground" },
           { name: work.name, item: `/projects/${work.slug}` },
         ]}
+      />
+      <CaseStudyJsonLd
+        name={work.name}
+        description={work.summary}
+        slug={work.slug}
+        category={work.category}
       />
       <Navbar />
 

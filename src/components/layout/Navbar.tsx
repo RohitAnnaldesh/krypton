@@ -11,10 +11,10 @@ import { KRYPTON_CONTACT } from "@/data/krypton";
 import { cn } from "@/lib/utils";
 
 const NAV_ITEMS = [
-  { label: "Services", href: "/#services" },
+  { label: "Services", href: "/#services", prefetch: false },
   { label: "Our Work", href: "/playground" },
-  { label: "Achievements", href: "/#achievements" },
-  { label: "FAQs", href: "/#faq" },
+  { label: "Achievements", href: "/#achievements", prefetch: false },
+  { label: "FAQs", href: "/#faq", prefetch: false },
   { label: "Contact", href: "/contact" },
 ] as const;
 
@@ -83,6 +83,7 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={"prefetch" in item ? item.prefetch : undefined}
                 className={cn(
                   "relative inline-flex items-center justify-center rounded-full px-3 py-2 text-[13.5px] font-medium text-[#071630] transition-colors duration-200 lg:px-4 lg:text-[14px]",
                   "before:pointer-events-none before:absolute before:inset-0 before:rounded-full before:transition-colors before:duration-200 before:content-['']",
@@ -166,6 +167,7 @@ export function Navbar() {
                       <Link
                         key={item.href}
                         href={item.href}
+                        prefetch={"prefetch" in item ? item.prefetch : undefined}
                         onClick={() => setMobileOpen(false)}
                         className={cn(
                           "block rounded-xl px-3 py-2.5 text-[16px] font-medium text-[#071630] transition-colors hover:bg-[#f4f9ff] hover:text-[#1665f5]",

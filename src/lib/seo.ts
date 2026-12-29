@@ -7,11 +7,18 @@ export const DEFAULT_DESCRIPTION =
 export const DEFAULT_KEYWORDS = [
   "Web Development Studio",
   "Next.js Development",
+  "React & TypeScript Engineering",
   "Custom Web Applications",
-  "UI/UX Design Systems",
+  "Mobile App Development",
+  "React Native & Expo Apps",
+  "AI Applications & LLM Copilots",
   "AI Solutions & Automation",
-  "Technical SEO",
-  "KRYPTON Hyderabad",
+  "RAG Knowledge Systems",
+  "SaaS Product Engineering",
+  "Rapid MVP Development",
+  "UI/UX Design Systems",
+  "Technical SEO & Growth Engineering",
+  "KRYPTON Studio Hyderabad",
 ];
 
 export interface PageMetadataProps {
@@ -36,8 +43,15 @@ export function createPageMetadata({
     title: pageTitle,
     description,
     keywords,
+    category: "technology",
+    creator: SITE_NAME,
+    publisher: SITE_NAME,
     alternates: {
       canonical: canonicalUrl,
+      languages: {
+        "en-US": canonicalUrl,
+        "en-IN": canonicalUrl,
+      },
     },
     openGraph: {
       type: "website",

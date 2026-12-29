@@ -13,7 +13,7 @@ export function BenefitsSection() {
   const [hovered, setHovered] = React.useState(false);
 
   return (
-    <section id="benefits" className="bg-[#f4f9ff] px-5 cv-auto">
+    <section id="benefits" className="bg-sky-wash px-5 cv-auto">
       <div className="mx-auto max-w-[1100px] dashed-x-custom">
         {/* Heading + Subcopy */}
         <div className="px-5 pt-16 pb-10 text-center">
@@ -43,7 +43,7 @@ export function BenefitsSection() {
               if (isFeatured) {
                 return (
                   <StaggerItem key={benefit.id} className="h-full">
-                    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#1e4280] p-6 text-white shadow-[0_24px_54px_-16px_rgba(7,22,48,0.42)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#38bdf8]/60 navy-gradient-surface">
+                    <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#1e4280] p-6 text-white shadow-[0_24px_54px_-16px_rgba(7,22,48,0.42)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#38bdf8]/60 navy-gradient-surface bg-navy-mesh">
                       {/* Ambient corner cyan glow */}
                       <div
                         aria-hidden="true"
@@ -80,7 +80,13 @@ export function BenefitsSection() {
 
               return (
                 <StaggerItem key={benefit.id} className="h-full">
-                  <div className="group flex h-full flex-col justify-between rounded-[28px] border border-[#d6e6fa] bg-white p-6 card-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-[#93c5fd]">
+                  <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] border border-[#d6e6fa] bg-white p-6 card-shadow transition-all duration-300 hover:-translate-y-1.5 hover:border-[#93c5fd]">
+                    {/* Whisper-subtle top-edge sky highlight glint on hover */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-8 top-0 h-[1.5px] bg-gradient-to-r from-transparent via-[#38bdf8]/75 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[#dceafe] bg-[#eaf3ff] p-1.5 transition-transform duration-300 group-hover:scale-105">
                         <BenefitIcon index={index} className="h-11 w-11" />

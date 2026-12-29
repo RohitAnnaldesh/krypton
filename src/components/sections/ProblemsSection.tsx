@@ -26,7 +26,7 @@ function ProblemMorphCard({ item, index, isTouch }: ProblemMorphCardProps) {
     <CardLift
       delay={index * 0.08}
       wrapperClassName="w-full max-w-[336px]"
-      className="w-full rounded-[32px] border border-[#dceafe] bg-white p-2 card-shadow transition-colors hover:border-[#7cb8ff]"
+      className="w-full rounded-[32px] border border-[#dceafe] bg-white p-2 card-shadow transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#7cb8ff] hover:shadow-lg"
     >
       <div
         role="button"
@@ -106,7 +106,7 @@ function ProblemMorphCard({ item, index, isTouch }: ProblemMorphCardProps) {
             {item.title}
           </h3>
 
-          <div className="mt-2 min-h-[64px] overflow-hidden">
+          <div className="mt-2 min-h-[78px] overflow-hidden">
             <AnimatePresence mode="wait" initial={false}>
               <m.p
                 key={active ? "solution" : "problem"}
@@ -138,7 +138,7 @@ export function ProblemsSection() {
   }, []);
 
   return (
-    <section id="problems" className="bg-white px-5 cv-auto">
+    <section id="problems" className="bg-krypton-atmosphere px-5 cv-auto">
       <div className="mx-auto max-w-[1100px] dashed-x-custom">
         <div className="px-5 pt-16 pb-10 text-center">
           <Reveal>

@@ -92,15 +92,15 @@ export function HeroSection() {
         }}
       />
 
-      {/* Ultra-subtle light-blue micro-dot architectural grid */}
+      {/* Ultra-subtle light-blue architectural hairline grid */}
       <div
         aria-hidden="true"
-        className="dot-grid-bg pointer-events-none absolute inset-x-0 top-0 h-[500px] opacity-60"
+        className="bg-subtle-grid pointer-events-none absolute inset-x-0 top-0 h-[520px] opacity-90"
         style={{
           maskImage:
-            "radial-gradient(ellipse 72% 88% at 50% 24%, #000 32%, transparent 100%)",
+            "radial-gradient(ellipse 74% 86% at 50% 24%, #000 32%, transparent 100%)",
           WebkitMaskImage:
-            "radial-gradient(ellipse 72% 88% at 50% 24%, #000 32%, transparent 100%)",
+            "radial-gradient(ellipse 74% 86% at 50% 24%, #000 32%, transparent 100%)",
         }}
       />
 
@@ -121,7 +121,7 @@ export function HeroSection() {
           <button
             type="button"
             onClick={() => openBooking({ source: "hero-slot-pill" })}
-            className="group inline-flex max-w-full cursor-pointer items-center gap-2 rounded-full border border-[#cfe3ff] bg-[#f4f9ff]/95 py-1.5 pl-2 pr-1.5 text-left text-[11.5px] font-medium text-[#071630] shadow-[0_6px_20px_-10px_rgba(22,101,245,0.22)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9ec5fe] hover:bg-[#eaf3ff] sm:gap-3 sm:pl-2.5 sm:text-sm"
+            className="group inline-flex max-w-full cursor-pointer items-center gap-2 rounded-full border border-[#cfe3ff] bg-[#f4f9ff]/95 py-1.5 pl-2 pr-1.5 text-left text-[11.5px] font-medium text-[#071630] shadow-[0_6px_20px_-10px_rgba(22,101,245,0.22)] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9ec5fe] hover:bg-[#eaf3ff] active:scale-[0.98] sm:gap-3 sm:pl-2.5 sm:text-sm"
           >
             <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#dff7ec] sm:h-6 sm:w-6">
               <span className="pulse-ring h-2 w-2 rounded-full bg-[#10b981] sm:h-2.5 sm:w-2.5" />
@@ -168,7 +168,7 @@ export function HeroSection() {
           <button
             type="button"
             onClick={() => openBooking({ source: "hero-primary" })}
-            className="group inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#071630] px-5 py-3 text-sm font-medium text-white button-shadow transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0d254e] active:translate-y-0 sm:w-auto md:text-[15px]"
+            className="group inline-flex w-full cursor-pointer items-center justify-center gap-3 rounded-full bg-[#071630] px-5 py-3 text-sm font-medium text-white button-shadow transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0d254e] active:translate-y-0 active:scale-[0.98] sm:w-auto md:text-[15px]"
           >
             <span className="relative flex h-7 w-[4.7rem] origin-center items-center overflow-hidden transition-all duration-500 ease-in-out md:w-7 md:group-hover:w-[4.7rem]">
               <span className="relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white shadow-xs">
@@ -196,7 +196,7 @@ export function HeroSection() {
             href={KRYPTON_CONTACT.getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#cfe3ff] bg-[#f4f9ff] px-5 py-3 text-sm font-semibold text-[#071630] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9ec5fe] hover:bg-[#e5f1ff] active:translate-y-0 sm:w-auto md:text-[15px]"
+            className="group inline-flex w-full items-center justify-center gap-2.5 rounded-full border border-[#cfe3ff] bg-[#f4f9ff] px-5 py-3 text-sm font-semibold text-[#071630] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9ec5fe] hover:bg-[#e5f1ff] active:translate-y-0 active:scale-[0.98] sm:w-auto md:text-[15px]"
           >
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-[#1665f5] ring-1 ring-[#d6e6fa] transition-colors duration-200 group-hover:bg-[#1665f5] group-hover:text-white group-hover:ring-[#1665f5]">
               <WhatsAppIcon className="h-3.5 w-3.5" />
